@@ -1,0 +1,39 @@
+Il controller è costituito da 4 processi di controllo.
+
+Il processo di shutdown consiste nella chiusura della comunicazione e dei processi attivi.
+Ha priorità su tutti gli altri e una volta completato il controller non può esser più attivato.
+
+Il processo di inizializzazione consiste nell'instaurazione del collegamento con il robot, la configurazione dello stessp.
+Durante il processo di inizializzazione gli altri processi vengono interrotti fino al completamento dello stesso.
+L'inizializzazione avviene alla partenza del controller e ogni volta che la connessione viene persa.
+
+Il processo di invio comandi interviene ad intervalli prestabiliti controllando se è necessario inviare nuovi comandi per
+mantenere sempre il robot allineato ai comandi richiesti (movimento, halt, scanner).
+Ogni volta che lo stato richiesto è diverso da quello inviato in precedenza o quando è trascorso un tempo superiore a quello di invio comandi
+il processo invia i nuovi comandi al robot.
+
+Il processo di aggiornamento dello stato riceve lo stato del robot aspettando un intervallo minimo e notifica il nuovo stato.
+
+I processi di invio comandi e aggiornamento dello stato sono attivi solo se la connessione con il robot è attiva.
+
+E' necessario disaccoppiare i processi di controllo da quelli inferenziali in quanto possono avere tempi di elaborazione diversi.
+I tempi di reazione dei processi di controllo devono essere i più veloci possibili, mentre quelli di elaborazione inferenziale possono essere più lenti.
+Per questo si definisce un processo inferenziale che viene attivato ad intervalli non inferiori al tempo di reazione definito che elabora l'ultimo stato disponibile del robot.
+
+Gli eventi generati dal controller sono:
+
+- nuovo stato del robot
+- nuovo processo di inferenza
+- errore di comunicazione
+- start/completamento della procedura di inizializzazione
+- eccezioni
+
+in aggiunta per il controller reale si aggiungono gli eventi
+- messaggio ricevuto
+- messaggio inviato
+
+
+in aggiunta 
+- Lettura dall
+
+
