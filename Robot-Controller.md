@@ -32,8 +32,3 @@ in aggiunta per il controller reale si aggiungono gli eventi
 - messaggio ricevuto
 - messaggio inviato
 
-
-in aggiunta 
-- Lettura dall
-
-
