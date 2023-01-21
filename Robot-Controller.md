@@ -32,3 +32,8 @@ in aggiunta per il controller reale si aggiungono gli eventi
 - messaggio ricevuto
 - messaggio inviato
 
+I comandi a disposizione del motore inferenziale sono quelli di controllo del robot:
+
+- muovi il sensore sonar
+- halt
+- muovi il robot
