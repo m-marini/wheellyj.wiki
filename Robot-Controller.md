@@ -40,8 +40,6 @@ I comandi a disposizione del motore inferenziale sono quelli di controllo del ro
 
 ## Processo principale
 
-Here is a simple flow chart:
-
 ```mermaid
 flowchart TD
 
@@ -76,3 +74,22 @@ IsMove -- N --> Wait
 Wait --> IsInit -- Y --> IsScan 
 
 ```
+## Processo lettura
+
+```mermaid
+flowchart TD
+
+Start((Start))
+Stop(((Stop)))
+
+InitFalse[init := false]
+
+IsInit{init?}
+IsEnd{End?}
+
+IsInit -- N --> Stop
+IsEnd -- Y --> Stop
+ReadStatus -- Error --> InitFalse --> Stop
+
+Start --> IsInit -- Y --> ReadStatus -- OK --> IsEnd -- N --> IsInit
+
