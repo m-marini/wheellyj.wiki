@@ -44,29 +44,35 @@ Here is a simple flow chart:
 
 ```mermaid
 flowchart TD
+
 Start((Start))
 Stop(((Stop)))
+Shutdown((Shutdown))
+
 InitTrue[init := true]
+InitFalse[init := false]
+EndTrue[end := true]
+EndFalse[end := false]
+
 IsScan{scan?}
 IsMove{move?}
 IsInit{init?}
 IsEnd{End?}
 
-Start --> Connect --OK --> Configure -- OK --> InitTrue --> IsScan
+Shutdown --> EndTrue
+IsInit -- N --> Close --> IsEnd -- Y --> Stop
+IsEnd -- N --> WaitConnect --> Connect
+
+Connect -- Error --> WaitRetry --> IsEnd
+Configure -- Error --> Close
+Scan -- Error --> InitFalse --> Close
+Move -- Error --> InitFalse --> Close
+
+Start --> EndFalse --> Connect --OK --> Configure -- OK --> InitTrue --> IsScan
 IsScan -- Y --> Scan --OK --> IsMove
 IsScan -- N --> IsMove
 IsMove -- Y --> Move -- OK --> Wait
 IsMove -- N --> Wait
 Wait --> IsInit -- Y --> IsScan 
-IsInit -- N --> Close --> IsEnd -- Y --> Stop
-
-IsEnd -- N --> WaitConnect --> Connect
-
-
-
-
-
-
-
 
 ```
