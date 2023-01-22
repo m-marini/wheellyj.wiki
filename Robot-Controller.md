@@ -74,6 +74,7 @@ IsMove -- N --> Wait
 Wait --> IsInit -- Y --> IsScan 
 
 ```
+
 ## Processo lettura
 
 ```mermaid
@@ -93,3 +94,22 @@ ReadStatus -- Error --> InitFalse --> Stop
 
 Start --> IsInit -- Y --> ReadStatus -- OK --> IsEnd -- N --> IsInit
 
+```
+
+## Processo inferenziale
+
+```mermaid
+flowchart TD
+
+Start((Start))
+Stop(((Stop)))
+
+IsInit{init?}
+IsEnd{End?}
+
+IsEnd -- Y --> Stop
+
+Start --> IsEnd -- N --> IsInit -- Y --> Process --> Wait --> IsEnd
+IsInit -- N --> Wait
+
+```
