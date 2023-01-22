@@ -37,3 +37,36 @@ I comandi a disposizione del motore inferenziale sono quelli di controllo del ro
 - muovi il sensore sonar
 - halt
 - muovi il robot
+
+## Processo principale
+
+Here is a simple flow chart:
+
+```mermaid
+flowchart TD
+Start((Start))
+Stop(((Stop)))
+InitTrue[init := true]
+IsScan{scan?}
+IsMove{move?}
+IsInit{init?}
+IsEnd{End?}
+
+Start --> Connect --OK --> Configure -- OK --> InitTrue --> IsScan
+IsScan -- Y --> Scan --OK --> IsMove
+IsScan -- N --> IsMove
+IsMove -- Y --> Move -- OK --> Wait
+IsMove -- N --> Wait
+Wait --> IsInit -- Y --> IsScan 
+IsInit -- N --> Close --> IsEnd -- Y --> Stop
+
+IsEnd -- N --> WaitConnect --> Connect
+
+
+
+
+
+
+
+
+```
