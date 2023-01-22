@@ -64,9 +64,9 @@ WaitingRetry --> [*]: if end
 Closing --> WaitingRetry: if! not end
 Connecting --> WaitingRetry: if error and not end
 Connecting --> [*]: if error and end
-
-
 ```
+
+### Block diagram
 
 ```mermaid
 flowchart TD
@@ -74,86 +74,44 @@ flowchart TD
 Start((Start))
 Stop(((Stop)))
 Shutdown((Shutdown))
-
-InitTrue[init := true\nStart read process]
-InitFalse[init := false]
-EndTrue[end := true\ninit := false]
-EndFalse[end := false]
-ConnectedTrue[connected := true]
-Connect[waitRetry := false\nConnect]
 
 IsEnd{Is end and \nnot connected?}
 CheckStatus{Check Status}
 
-Start --> EndFalse --> SetNotConnected --> IsEnd -- Y --> Stop
+Start --> SetEndFalse --> SetConnecting --> IsEnd -- Y --> Stop
 
 IsEnd -- N --> CheckStatus
 
-CheckStatus -- wait retry --> WaitRetry --> SetNotConnected1 --> End1
+CheckStatus -- CONNECTING --> Connect -- OK --> SetConfiguring --> End1
+Connect -- Error --> SetWaitingRetry --> End1
 
-CheckStatus -- wait --> Wait --> SetSCommand --> End1
+CheckStatus -- CONFIGURING --> Configure -- OK --> SetScan --> End1
+Configure -- Error --> SetClosing --> End1
 
-CheckStatus -- not connected --> Connected -- OK --> SetNotInit --> End1
-Connected -- Error --> SetWaitRetry --> End1
+CheckStatus -- SCAN\n and not close --> Scan -- OK --> SetMove --> End1
+Scan -- Error --> SetClosing1 --> End1
 
-CheckStatus -- not init --> Configure -- OK --> SetScan --> End1
-Configure -- Error --> SetClose --> End1
+CheckStatus -- MOVE \n and not close --> Move -- OK --> SetWait --> End1
+Move -- Error --> SetClosing2 --> End1
 
-CheckStatus -- close  --> Close --> SetWaitRetry1 --> End1
+CheckStatus -- WAITING \nand not close --> Wait --> SetScan1 --> End1
 
-CheckStatus -- Scan --> Scan -- OK --> SetMove --> End1
-Scan -- Error --> SetClose1 --> End1
+CheckStatus -- SCAN \nand close request --> SetClosing3 --> End1
 
-CheckStatus -- Move --> Move -- OK --> SetWait --> End1
-Move -- Error --> SetClose2 --> End1
+CheckStatus -- MOVE \nand close request --> SetClosing4 --> End1
+
+CheckStatus -- WAITING \nand close --> SetClosing5 --> End1
+
+CheckStatus -- CLOSING  --> Close --> SetWaitRetry1 --> End1
+
+CheckStatus -- WAITING_RETRY --> WaitRetry --> SetConnecing --> End1
+
+
+
 
 End1 --> IsEnd
 
 Shutdown --> EndTrue
-
-
-```
-
-```mermaid
-flowchart TD
-
-Start((Start))
-Stop(((Stop)))
-Shutdown((Shutdown))
-
-InitTrue[init := true\nStart read process]
-InitFalse[init := false]
-EndTrue[end := true\ninit := false]
-EndFalse[end := false]
-
-IsInit{init?}
-IsEnd{End?}
-IsEnd1{End?}
-
-Shutdown --> EndTrue
-
-Scan -- Error --> InitFalse
-Move -- Error --> InitFalse
-
-InitFalse --> Close
-
-Start --> EndFalse --> Connect
-
-Connect --OK --> Configure -- OK --> InitTrue --> Scan
-
-Scan -- OK --> Move -- OK --> Wait --> IsInit -- Y --> Scan
-
-IsInit -- N --> Close
-
-Close --> IsEnd1 -- N --> WaitRetry --> IsEnd -- N --> Connect
-
-Connect -- Error --> WaitRetry
-
-IsEnd -- Y --> Stop
-IsEnd1 -- Y --> Stop
-
-Configure -- Error --> Close
-
 ```
 
 ## Processo lettura
