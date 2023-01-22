@@ -115,3 +115,6 @@ IsInit -- N --> Wait
 HasStatus -- N --> Wait
 
 ```
+
+---
+_Revision 0.5.2_
