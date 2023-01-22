@@ -40,6 +40,80 @@ I comandi a disposizione del motore inferenziale sono quelli di controllo del ro
 
 ## Processo principale
 
+### State diagram
+
+```mermaid
+stateDiagram-v2
+
+[*] --> Connecting
+
+Connecting --> Configuring: OK
+Configuring --> Scan: OK
+Scan --> Move: OK
+Move --> Waiting: OK
+Waiting --> Scan: Timeout
+
+Configuring --> Closing: Error
+Scan --> Closing: Error
+Move --> Closing: Error
+Waiting --> Closing: Close requested
+
+Closing --> [*]: if end
+WaitingRetry --> [*]: if end
+
+Closing --> WaitingRetry: if! not end
+Connecting --> WaitingRetry: if error and not end
+Connecting --> [*]: if error and end
+
+
+```
+
+```mermaid
+flowchart TD
+
+Start((Start))
+Stop(((Stop)))
+Shutdown((Shutdown))
+
+InitTrue[init := true\nStart read process]
+InitFalse[init := false]
+EndTrue[end := true\ninit := false]
+EndFalse[end := false]
+ConnectedTrue[connected := true]
+Connect[waitRetry := false\nConnect]
+
+IsEnd{Is end and \nnot connected?}
+CheckStatus{Check Status}
+
+Start --> EndFalse --> SetNotConnected --> IsEnd -- Y --> Stop
+
+IsEnd -- N --> CheckStatus
+
+CheckStatus -- wait retry --> WaitRetry --> SetNotConnected1 --> End1
+
+CheckStatus -- wait --> Wait --> SetSCommand --> End1
+
+CheckStatus -- not connected --> Connected -- OK --> SetNotInit --> End1
+Connected -- Error --> SetWaitRetry --> End1
+
+CheckStatus -- not init --> Configure -- OK --> SetScan --> End1
+Configure -- Error --> SetClose --> End1
+
+CheckStatus -- close  --> Close --> SetWaitRetry1 --> End1
+
+CheckStatus -- Scan --> Scan -- OK --> SetMove --> End1
+Scan -- Error --> SetClose1 --> End1
+
+CheckStatus -- Move --> Move -- OK --> SetWait --> End1
+Move -- Error --> SetClose2 --> End1
+
+End1 --> IsEnd
+
+Shutdown --> EndTrue
+
+
+```
+
 ```mermaid
 flowchart TD
 
@@ -52,26 +126,33 @@ InitFalse[init := false]
 EndTrue[end := true\ninit := false]
 EndFalse[end := false]
 
-IsScan{scan?}
-IsMove{move?}
 IsInit{init?}
 IsEnd{End?}
+IsEnd1{End?}
 
 Shutdown --> EndTrue
-IsInit -- N --> Close --> IsEnd -- Y --> Stop
-IsEnd -- N --> WaitConnect --> Connect
 
-Connect -- Error --> WaitRetry --> IsEnd
+Scan -- Error --> InitFalse
+Move -- Error --> InitFalse
+
+InitFalse --> Close
+
+Start --> EndFalse --> Connect
+
+Connect --OK --> Configure -- OK --> InitTrue --> Scan
+
+Scan -- OK --> Move -- OK --> Wait --> IsInit -- Y --> Scan
+
+IsInit -- N --> Close
+
+Close --> IsEnd1 -- N --> WaitRetry --> IsEnd -- N --> Connect
+
+Connect -- Error --> WaitRetry
+
+IsEnd -- Y --> Stop
+IsEnd1 -- Y --> Stop
+
 Configure -- Error --> Close
-Scan -- Error --> InitFalse --> Close
-Move -- Error --> InitFalse --> Close
-
-Start --> EndFalse --> Connect --OK --> Configure -- OK --> InitTrue --> IsScan
-IsScan -- Y --> Scan --OK --> IsMove
-IsScan -- N --> IsMove
-IsMove -- Y --> Move -- OK --> Wait
-IsMove -- N --> Wait
-Wait --> IsInit -- Y --> IsScan 
 
 ```
 
