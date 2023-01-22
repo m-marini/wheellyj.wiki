@@ -47,7 +47,7 @@ Start((Start))
 Stop(((Stop)))
 Shutdown((Shutdown))
 
-InitTrue[init := true]
+InitTrue[init := true\nStart read process]
 InitFalse[init := false]
 EndTrue[end := true\ninit := false]
 EndFalse[end := false]
