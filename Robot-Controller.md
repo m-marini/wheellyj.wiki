@@ -51,7 +51,7 @@ Shutdown((Shutdown))
 
 InitTrue[init := true]
 InitFalse[init := false]
-EndTrue[end := true]
+EndTrue[end := true\ninit := false]
 EndFalse[end := false]
 
 IsScan{scan?}
