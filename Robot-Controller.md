@@ -84,6 +84,7 @@ Start((Start))
 Stop(((Stop)))
 
 InitFalse[init := false]
+SetStatus[hasStatus := true]
 
 IsInit{init?}
 IsEnd{End?}
@@ -92,7 +93,7 @@ IsInit -- N --> Stop
 IsEnd -- Y --> Stop
 ReadStatus -- Error --> InitFalse --> Stop
 
-Start --> IsInit -- Y --> ReadStatus -- OK --> IsEnd -- N --> IsInit
+Start --> IsInit -- Y --> ReadStatus -- OK --> SetStatus --> IsEnd -- N --> IsInit
 
 ```
 
@@ -106,10 +107,11 @@ Stop(((Stop)))
 
 IsInit{init?}
 IsEnd{End?}
+HasStatus{Has status?}
 
 IsEnd -- Y --> Stop
-
-Start --> IsEnd -- N --> IsInit -- Y --> Process --> Wait --> IsEnd
+Start --> IsEnd -- N --> HasStatus -- Y --> IsInit -- Y --> Process --> Wait --> IsEnd
 IsInit -- N --> Wait
+HasStatus -- N --> Wait
 
 ```
