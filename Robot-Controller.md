@@ -74,24 +74,47 @@ flowchart TD
 Start((Start))
 Stop(((Stop)))
 Shutdown((Shutdown))
+Reconnect((Reconnect))
 
-IsEnd{Is end and \nnot connected?}
+SetConnecting[CONNECTING]
+SetConnecting1[CONNECTING]
+SetConfiguring[CONFIGURING]
+SetScan[SCAN]
+SetScan1[SCAN]
+SetMove[MOVE]
+SetWaiting[WAITING]
+SetClosing[CLOSING]
+SetClosing1[CLOSING]
+SetClosing2[CLOSING]
+SetClosing3[CLOSING]
+SetClosing4[CLOSING]
+SetClosing5[CLOSING]
+SetWaitingRetry[WAITING_RETRY]
+SetWaitingRetry1[WAITING_RETRY]
+End1[...]
+
+SetEndTrue[end = true]
+SetCloseTrue[close = true]
+SetCloseTrue1[close = true]
+SetCloseFalse[close = false]
+SetOpenTrue[open = true]
+SetOpenFalse[open = false]
+
+IsEnd{Is end and \nCONNECTING?}
 CheckStatus{Check Status}
 
-Start --> SetEndFalse --> SetConnecting --> IsEnd -- Y --> Stop
-
-IsEnd -- N --> CheckStatus
+Start --> SetConnecting --> CheckStatus
 
 CheckStatus -- CONNECTING --> Connect -- OK --> SetConfiguring --> End1
 Connect -- Error --> SetWaitingRetry --> End1
 
-CheckStatus -- CONFIGURING --> Configure -- OK --> SetScan --> End1
+CheckStatus -- CONFIGURING --> Configure -- OK --> SetCloseFalse --> SetOpenTrue --> StartReader --> SetScan --> End1
 Configure -- Error --> SetClosing --> End1
 
 CheckStatus -- SCAN\n and not close --> Scan -- OK --> SetMove --> End1
 Scan -- Error --> SetClosing1 --> End1
 
-CheckStatus -- MOVE \n and not close --> Move -- OK --> SetWait --> End1
+CheckStatus -- MOVE \n and not close --> Move -- OK --> SetWaiting --> End1
 Move -- Error --> SetClosing2 --> End1
 
 CheckStatus -- WAITING \nand not close --> Wait --> SetScan1 --> End1
@@ -102,16 +125,19 @@ CheckStatus -- MOVE \nand close request --> SetClosing4 --> End1
 
 CheckStatus -- WAITING \nand close --> SetClosing5 --> End1
 
-CheckStatus -- CLOSING  --> Close --> SetWaitRetry1 --> End1
+CheckStatus -- CLOSING  --> SetOpenFalse --> Close --> SetWaitingRetry1 --> End1
 
-CheckStatus -- WAITING_RETRY --> WaitRetry --> SetConnecing --> End1
-
-
-
+CheckStatus -- WAITING_RETRY --> WaitRetry --> SetConnecting1 --> End1
 
 End1 --> IsEnd
 
-Shutdown --> EndTrue
+IsEnd -- Y --> Stop
+IsEnd -- N --> CheckStatus
+
+Shutdown --> SetEndTrue --> SetCloseTrue
+
+Reconnect --> SetCloseTrue1
+
 ```
 
 ## Processo lettura
@@ -122,18 +148,15 @@ flowchart TD
 Start((Start))
 Stop(((Stop)))
 
-InitFalse[init := false]
-SetStatus[hasStatus := true]
+SetRepeatFalse[exit = true]
+EndRepeat[...]
 
-IsInit{init?}
-IsEnd{End?}
+IsExit{not open or exit?}
 
-IsInit -- N --> Stop
-IsEnd -- Y --> Stop
-ReadStatus -- Error --> InitFalse --> Stop
-
-Start --> IsInit -- Y --> ReadStatus -- OK --> SetStatus --> IsEnd -- N --> IsInit
-
+Start --> IsExit -- N --> ReadStatus -- OK --> SetStatus --> EndRepeat
+IsExit -- Y --> Stop
+ReadStatus -- Error --> SetRepeatFalse --> EndRepeat
+EndRepeat --> IsExit
 ```
 
 ## Processo inferenziale
