@@ -1,4 +1,6 @@
 
+## Octave tools
+
 The analysis tools are located in `octave` folder.
 To collect the kpis the `-k <kpi_folder>` command option is required during agent training.
 
@@ -22,36 +24,31 @@ The parameters (theta) of this function can be deduced by measuring the speed of
 
 The Octave `motorMeasureReport.m` application allows you to calculate the theta parameters in speed measurements and than can be transpose in the robot configuration yaml file.
 
-## Run the robot executor
+## Run agent info
 
 After installed the application run the command:
 
 ```bash
-java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.RobotExecutor
+java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.WeightsStats
 ```
 
 the options are
 
 ```bash
-> java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.RobotExecutor -h
-usage: org.mmarini.wheelly.apps.RobotExecutor
-       [-h] [-v] [-r ROBOT] [-a AGENT] [-s] [-t TIME]
+> java -classpath lib/wheelly-0.3.0.jar org.mmarini.wheelly.apps.WeightsStats -h
 
-Run a session of interaction between robot and environment.
+usage: org.mmarini.wheelly.apps.WeightsStats
+       [-h] [-v] modelPath
+
+Dump the weights statistic
+
+positional arguments:
+  modelPath              specify the model path
 
 named arguments:
   -h, --help             show this help message and exit
   -v, --version          show current version
-  -r ROBOT, --robot ROBOT
-                         specify robot  yaml  configuration  file (default:
-                         robot.yml)
-  -a AGENT, --agent AGENT
-                         specify agent  yaml  configuration  file (default:
-                         agent.yml)
-  -s, --silent           specify  silent  closing   (no   window  messages)
-                         (default: false)
-  -t TIME, --time TIME   specify number  of  seconds  of  session  duration
-                         (default: 43200)
+
 ```
 
 ---
