@@ -1,5 +1,3 @@
-# Run Reinforcement Learing Server
-
 After installed the application run the command:
 
 ```bash
