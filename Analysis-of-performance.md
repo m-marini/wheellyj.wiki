@@ -35,6 +35,34 @@ The `delta` is used to modify the parameters of the network (the weights of the 
 
 The `delta` factor indicates how much the agent is correcting the neural networks, so a __large `delta` value indicates that the agent is still looking for the best behavior, while a small value indicates that the agent has found a solution and is refining it__.
 
+### Discount rewards
+
+### Direction max probability
+
+### Speed max probability
+
+### Sensor direction max probability
+
+### Delta direction probability
+
+### Delta speed probability
+
+### Delta sensor direction probability
+
+### Advantage residual estimation (critic)
+
+### Delta Advantage residual estimation (critic)
+
+### Avg Rewards
+
+### Direction gradient
+
+### Speed gradient
+
+### Sensor direction gradient
+
+---
+_Release 0.6.0_
 
 ### Learing rate `criticAlpha` $\alpha_c$
 
@@ -130,4 +158,4 @@ But exceeding the threshold cannot alone be considered an indicator of improveme
 It is therefore also necessary to analyze the time in which the average rewrds remains above the threshold and the frequency with which it exceeds such threshold.
 
 ---
-_Release 0.6.0_
+_Release 0.3.1_
