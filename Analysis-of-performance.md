@@ -123,4 +123,4 @@ But exceeding the threshold cannot alone be considered an indicator of improveme
 It is therefore also necessary to analyze the time in which the average rewrds remains above the threshold and the frequency with which it exceeds such threshold.
 
 ---
-_Release 0.5.0_
+_Release 0.3.1_
