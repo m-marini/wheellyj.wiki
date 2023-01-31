@@ -7,7 +7,7 @@ java org.mmarini.wheelly.app.Wheelly -k <path>
 ```
 ## Agent performance report
 
-The octave program td_report generates the agent performance report. The kpi folder and the report folder should be selected.
+The octave program `td_report` generates the agent performance report. The kpi folder and the report folder should be selected.
 
 The report is a markdown document with linked the charts of performance.
 It describes the trend of the characteristic parameters of the behavior of the robot and of the neural network.
