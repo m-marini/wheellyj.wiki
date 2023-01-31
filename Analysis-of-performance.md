@@ -66,6 +66,12 @@ The `delta` factor indicates how much the agent is correcting the neural network
 
 ### Advantage residual estimation (critic)
 
+The report plots the estimation of advantage residual value by the critic agent.
+
+The critic's goal is to find the behavior that maximizes this value.
+
+__A decreasing trend in value indicates that none of the behaviors implemented resulted in improvements in rewards__.
+
 ### Delta Advantage residual estimation (critic)
 
 ### Avg Rewards
@@ -119,14 +125,6 @@ This value indicates how much the agent's action strategy has changed.
 
 __Low values indicate small variations in the strategy__.
 This may be due to reaching an optimal solution or too low `policyAlpha` learning parameter value.
-
-## Critic statistics
-
-The `td_plot_critic.m` octave program plots the estimation of advantage residual value by the critic agent.
-
-The critic's goal is to find the behavior that maximizes this value.
-
-__A decreasing trend in value indicates that none of the behaviors implemented resulted in improvements in rewards__.
 
 ## Dynamic analysis
 
