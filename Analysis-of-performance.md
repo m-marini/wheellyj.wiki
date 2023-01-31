@@ -5,20 +5,27 @@ setting `-k <path>` command line option.
 ```
 java org.mmarini.wheelly.app.Wheelly -k <path>
 ```
+## Agent performance report
 
-## Reward
+The octave program td_report generates the agent performance report. The kpi folder and the report folder should be selected.
+
+The report is a markdown document with linked the charts of performance.
+It describes the trend of the characteristic parameters of the behavior of the robot and of the neural network.
+
+For each parameter a summary table is shown with the number of measured steps, average value, standard deviation, minimum, median, maximum, the type of trend (linear or exponential) and the start / end values ​​of the trend.
+As well a table with the distribution of values ​​is shown.
+
+Following are the diagram of values ​​over time and the histogram of values.
+
+### Reward
 
 The main indicator of an agent's performance is the reward.
 The agent's goal is to maximize average rewards over the long time.
 
-
-The octave program `td_plot_perf.m` plots the reward statistic in a variable time window.
-The program plots the average, minimum, maximum values, the linear and possibly exponential trend (regression).
-
 __A decreasing trend indicates that the agent does not find the optimal solution and is behaving worse and worse.
 Possible causes of this behavior are the incorrect learning rate `criticAlpha` and` policyAlpha` parameters or the `lambda` parameter of the temporal difference.__
 
-## Correction factor $\delta_i$
+### Correction factor $\delta_i$
 
 The other parameter ploted by octave program is the `delta` correction factor.
 
