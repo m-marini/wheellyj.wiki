@@ -4,7 +4,7 @@
 The analysis tools are located in `octave` folder.
 To collect the kpis the `-k <kpi_folder>` command option is required during agent training.
 
-For information about performance analysis please refer to `docs/Analisys.md` file.
+For information about performance analysis please refer to [Analysis of Performance](https://github.com/m-marini/wheellyj/wiki/Analysis-of-performance)
 
 ### Agent performance
 
