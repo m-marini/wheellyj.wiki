@@ -118,11 +118,25 @@ As well as for each action, the `delta` parameter of advantage residual estimati
 
 Another useful parameter for evaluating the agent's performance and shown in the report is the average rewards received.
 
-### Direction gradient
+### Action gradients
 
-### Speed gradient
+Action gradients are shown last.
 
-### Sensor direction gradient
+- Direction gradient
+- Speed gradient
+- Sensor direction gradient
+
+The gradients allow to understand the state of optimization of the network.
+
+__Normally the gradients should have a descending trend which indicates a convergence of the neural network towards a local optimal point.__
+
+__An increasing trend, on the other hand, could be caused by high values ​​of the learning rates which lead to too large deviations in the state space of the neural network.__
+
+__Values ​​that are too low may show a vanishing gradient problem.__
+
+In this case the network fails to further optimize the behavior.
+
+In these cases, if the behavior is not optimal enough, it is necessary to review the architecture of the neural network.
 
 ---
 _Release 0.6.0_
