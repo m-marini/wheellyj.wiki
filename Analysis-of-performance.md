@@ -10,9 +10,9 @@ java org.mmarini.wheelly.app.Wheelly -k <path>
 
 Three main parameters control reinforcement learning.
 
-### Learning rate `criticAlpha` $\alpha_c$
+### Learning rate `criticAlpha`
 
-The `criticAlpha` parameter controls the amount of changes in the agent's critical neural network.
+The `criticAlpha` $\alpha_c$ parameter controls the amount of changes in the agent's critical neural network.
 The critic estimates the agent's behaviors by predicting the residual advantage value of an environmental state.
 
 __A small value of `criticAlpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
@@ -21,16 +21,16 @@ On the other hand, __a great value produces great changes by reducing the number
 
 A wrong prediction causes bad `delta` correction values and wrong behaviors.
 
-### Learning rate `policyAlpha` $\alpha_p$
+### Learning rate `policyAlpha`
 
-The `policyAlpha` parameter controls the amount of changes in the agent actor's neural network.
+The `policyAlpha` $\alpha_p$ parameter controls the amount of changes in the agent actor's neural network.
 The actor estimates the probability distributions of the actions to be performed in a given environmental state.
 
 The changes are proportional to `policyAlpha`, __a small value produces small changes and can converge towards optimal solutions, but requires many steps increasing the training time; a large value produces large changes by reducing the number of steps but may not converge towards a solution__.
 
-### Temporal difference parameter `lambda` $TD(\lambda)$
+### Temporal difference parameter `lambda`
 
-The `lambda` parameter modulates the decay of the eligibility traces.
+The `lambda` $TD(\lambda)$ parameter modulates the decay of the eligibility traces.
 Eligibility traces track network changes over time allowing weighted corrections to past effects.
 They somehow simulate the Hebb effect of neuronal synapses.
 
@@ -65,7 +65,7 @@ Possible causes of this behavior are the incorrect learning rate `criticAlpha` a
 
 ### Policy statistics
 
-The report plots the maximum probability of actions during the training session.
+The report plots the maximum probability of each action during the training session.
 
 - Direction max probability
 - Speed max probability
@@ -88,9 +88,9 @@ __Gradually lower values ​​indicate instead that the agent has not found a d
 > Note that the speed action controls not only the movement speed but also the halt command.
 > In particular, the first n - 1 values ​​determine the speed of movement while the last value (n-1) determines the halt of the robot.
 
-### Correction factor $\delta_i$
+### Correction factor `delta`
 
-The other parameter ploted by octave program is the `delta` correction factor.
+The other parameter ploted by octave program is the `delta` $\delta_i$ correction factor for each action.
 
 - Delta direction probability
 - Delta speed probability
@@ -101,7 +101,6 @@ During training, the agent calculates the `delta` correction value by analyzing 
 The `delta` is used to modify the parameters of the network (the weights of the connections), reinforcing or weakening the action performed if the reward is greater or less than expected.
 
 The `delta` factor indicates how much the agent is correcting the neural networks, so a __large `delta` value indicates that the agent is still looking for the best behavior, while a small value indicates that the agent has found a solution and is refining it__.
-
 
 ### Advantage residual estimation (critic)
 
