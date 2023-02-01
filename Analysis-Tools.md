@@ -24,18 +24,17 @@ The parameters (theta) of this function can be deduced by measuring the speed of
 
 The Octave `motorMeasureReport.m` application allows you to calculate the theta parameters in speed measurements and than can be transpose in the robot configuration yaml file.
 
-## Run agent info
+## Weights statistics
 
-After installed the application run the command:
+To dump neural network weight statistics, after installed the application run the command:
 
 ```bash
-java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.WeightsStats
+>java -classpath lib/wheelly-0.6.0.jar org.mmarini.wheelly.apps.WeightsStats
 ```
-
 the options are
 
 ```bash
-> java -classpath lib/wheelly-0.3.0.jar org.mmarini.wheelly.apps.WeightsStats -h
+>java -classpath lib/wheelly-0.6.0.jar org.mmarini.wheelly.apps.WeightsStats -h
 
 usage: org.mmarini.wheelly.apps.WeightsStats
        [-h] [-v] modelPath
@@ -49,6 +48,30 @@ named arguments:
   -h, --help             show this help message and exit
   -v, --version          show current version
 
+```
+
+The number of weights, the minimum and maximum weights, the number of biases, the minimum and maximum values ​​of bias for the critic and actor network will be displayed.
+
+```bash
+>java -classpath lib/wheelly-0.6.0.jar org.mmarini.wheelly.apps.WeightsStats
+
+Model: models/polarRadarAnalogAgent
+
+Policy
+  41800 weights
+  Min value: -0,0357621
+  Max value: 0,0292231
+  442 bias
+  Min value: -0,174762
+  Max value: 0,353298
+
+Critic
+  37700 weights
+  Min value: -0,0215887
+  Max value: 0,0245415
+  401 bias
+  Min value: -0,00191194
+  Max value: 7,14404e-05
 ```
 
 ---
