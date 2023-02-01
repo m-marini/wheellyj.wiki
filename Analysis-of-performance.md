@@ -63,6 +63,25 @@ Possible causes of this behavior are the incorrect learning rate `criticAlpha` a
 
 ### Discount rewards
 
+Training an agent occurs with a cycle of interactions between environment and agent.
+At first the agent has no knowledge of decision making to learn and thus generates random actions.
+The rewards received which naturally depend on the actions taken by the agent can be positive, negative or null.
+The agent changes its behavior by strengthening the actions that produce positive rewards and weaken the actions that produce negative rewards.
+As the training progresses the agent should then select the actions that produce positive rewards and therefore the discount return should increase.
+
+A first indicator of the dynamics of learning can be the distribution of the discount rewards in the training interval.
+
+__The median of the discount return tells us, for example, the threshold for which the agent has received a discount rewards lower and higher than this threshold for the same time.__
+
+The time intervals in which the discount return exceeds a certain threshold can also be interesting.
+
+The time elapsed from the start of training and the first time the discount return exceeds a certain threshold can give an indication of the learning rate.
+
+But exceeding the threshold cannot alone be considered an indicator of improvement, it could in fact be a completely random or temporary fact.
+It is therefore also necessary to analyze the time in which the average rewrds remains above the threshold and the frequency with which it exceeds such threshold.
+
+
+
 ### Policy statistics
 
 The report plots the maximum probability of each action during the training session.
