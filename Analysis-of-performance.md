@@ -5,6 +5,42 @@ setting `-k <path>` command line option.
 ```
 java org.mmarini.wheelly.app.Wheelly -k <path>
 ```
+
+## Learning parameters
+
+Three main parameters control reinforcement learning.
+
+### Learning rate `criticAlpha` $\alpha_c$
+
+The `criticAlpha` parameter controls the amount of changes in the agent's critical neural network.
+The critic estimates the agent's behaviors by predicting the residual advantage value of an environmental state.
+
+__A small value of `criticAlpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
+
+On the other hand, __a great value produces great changes by reducing the number of steps required to find the optimal solution but may fail to converge because it cannot modify the network in a fine way.__
+
+A wrong prediction causes bad `delta` correction values and wrong behaviors.
+
+### Learning rate `policyAlpha` $\alpha_p$
+
+The `policyAlpha` parameter controls the amount of changes in the agent actor's neural network.
+The actor estimates the probability distributions of the actions to be performed in a given environmental state.
+
+The changes are proportional to `policyAlpha`, __a small value produces small changes and can converge towards optimal solutions, but requires many steps increasing the training time; a large value produces large changes by reducing the number of steps but may not converge towards a solution__.
+
+### Temporal difference parameter `lambda` $TD(\lambda)$
+
+The `lambda` parameter modulates the decay of the eligibility traces.
+Eligibility traces track network changes over time allowing weighted corrections to past effects.
+They somehow simulate the Hebb effect of neuronal synapses.
+
+
+A zero value of `lambda` generates the effects of the TD(0) algorithm so only immediate effects are used to correct the network.
+A value of 1 generates the effect of the Montecarlo algorithm with averaged effects over infinite time.
+In practice, values ​​lower than 1 are used.
+
+__Too high values weighs more on past events, obscuring the short-term effects.__
+
 ## Agent performance report
 
 The octave program `td_report` generates the agent performance report. The kpi folder and the report folder should be selected.
@@ -48,6 +84,9 @@ The ratio between the maximum and minimun probability is
 $\frac{P(max)}{P(min)} = e^{\frac{2}{T}}$
 
 __Gradually lower values ​​indicate instead that the agent has not found a deterministic behavior that maximizes the reward and therefore randomly selects the actions.__
+
+> Note that the speed action controls not only the movement speed but also the halt command.
+> In particular, the first n - 1 values ​​determine the speed of movement while the last value (n-1) determines the halt of the robot.
 
 ### Correction factor $\delta_i$
 
