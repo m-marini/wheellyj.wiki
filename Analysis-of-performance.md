@@ -2,8 +2,8 @@
 Weelly application can produce the kpis of training session by 
 setting `-k <path>` command line option.
 
-```
-java org.mmarini.wheelly.app.Wheelly -k <path>
+```bash
+java -classpath lib/wheelly-0.6.0.jar org.mmarini.wheelly.app.Wheelly -k <path>
 ```
 
 ## Learning parameters
