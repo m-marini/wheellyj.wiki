@@ -133,9 +133,9 @@ __A decreasing trend in value indicates that none of the behaviors implemented r
 
 As well as for each action, the `delta` parameter of advantage residual estimation (critic) is also shown by the report.
 
-### Avg Rewards
+### Average Rewards
 
-Another useful parameter for evaluating the agent's performance and shown in the report is the average rewards received.
+Another useful parameter for evaluating the agent's performance and shown in the report is the average rewards received used by critic to evaluate the advantage residual .
 
 ### Action gradients
 
