@@ -13,7 +13,11 @@ The kpi folder and the report folder should be selected.
 
 ### Delta weights
 
+
+To collect the statistics of the weight variations it is necessary to run the training session by generating all the kpis with the command options `-k <kpi_folder> -l all`.
+
 The weight changes are ploted with `td_delta_weights.m` octave program.
+
 
 ### Motor theta corrections
 
