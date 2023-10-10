@@ -2,7 +2,7 @@
 After installed the application run the command:
 
 ```bash
-java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.WiFiConf win
+java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.WiFiConf ui
 ```
 
 or by CLP (Command Line Processor)
@@ -12,7 +12,7 @@ or by CLP (Command Line Processor)
 
 usage: org.mmarini.wheelly.apps.WiFiConf
        [-h] [-v] [-s SSID] [-a ADDRESS] [-p PASSWORD]
-       {list,show,act,inact,win}
+       {list,show,act,inact,ui}
 
 Configure wifi.
 
