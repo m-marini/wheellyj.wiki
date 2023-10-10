@@ -32,4 +32,4 @@ named arguments:
 ```
 
 ---
-_Release 0.5.2_
+_Release 0.8.0_
