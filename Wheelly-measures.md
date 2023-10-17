@@ -1,4 +1,6 @@
+The `WheellyMeasures` java application runs a sets of random test to measure the physics of robot.
 
+Its usege is
 ```
 usage: org.mmarini.wheelly.apps.WheellyMeasures
        [-h] [-v] [-s SERVER] [-p PORT] [-o OUTPUT] [-i IDLE]
