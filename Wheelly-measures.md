@@ -31,5 +31,8 @@ named arguments:
 
 Each test produce three csv file:
 - the head file contains the left power and the right power
-- the left file contains the left measures (elapsed time, number of pulses)
-- the right file contains the right measures (elapsed time, number of pulses)
+- the left file contains the left measures (elapsed time, number of pulses, power)
+- the right file contains the right measures (elapsed time, number of pulses, power)
+
+---
+_Release 0.8.1_
