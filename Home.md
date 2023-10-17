@@ -18,3 +18,6 @@ It consists of
 The Ardunio controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the proximity sensor direction, drive the robot for a specific direction and speed by feeding back from gyroscope and speed sensors and communicate with remote server via Wi-Fi sending status and receiving commands.
 
 The code of Arduino controller is at [Wheellino project](https://github.com/m-marini/wheellino).
+
+---
+_Release 0.8.1_
