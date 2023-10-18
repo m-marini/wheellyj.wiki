@@ -34,5 +34,18 @@ Each test produce three csv file:
 - the left file contains the left measures (elapsed time, number of pulses, power)
 - the right file contains the right measures (elapsed time, number of pulses, power)
 
+
+### Measures
+
+The measures gives the following parameters values for motor controllers
+
+| Left forward P0  | Left forward P1 | Left backward P0 | Left backward P1 |
+|-----------------:|----------------:|-----------------:|-----------------:|
+| 24 | 57 | -14 | -37 |
+
+| Right forward P0  | Right forward P1 | Right backward P0 | Right backward P1 |
+|------------------:|-----------------:|------------------:|------------------:|
+| 21 | 34 | -18 | -39 |
+
 ---
 _Release 0.8.1_
