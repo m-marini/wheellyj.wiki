@@ -1,3 +1,5 @@
+## WheellyMeasures
+
 The `WheellyMeasures` java application runs a sets of random test to measure the physics of robot.
 
 Its usege is
@@ -34,8 +36,46 @@ Each test produce three csv file:
 - the left file contains the left measures (elapsed time, number of pulses, power)
 - the right file contains the right measures (elapsed time, number of pulses, power)
 
+## StictionMeasures
 
-### Measures
+The `StictionMeasures` java application runs a sets of random test to measure the stiction of robot.
+
+Its usege is
+```
+usage: org.mmarini.wheelly.apps.StictionMeasures
+       [-h] [-v] [-s SERVER] [-p PORT] [-o OUTPUT] [-i IDLE]
+       [-t TIME] [-d DURATION] number
+
+Run a session of measure tests.
+
+positional arguments:
+  number                 specify the number of tests
+
+named arguments:
+  -h, --help             show this help message and exit
+  -v, --version          show current version
+  -s SERVER, --server SERVER
+                         specify robot server name  or ip address (default:
+                         wheelly)
+  -p PORT, --port PORT   specify robot server name  or ip address (default:
+                         22)
+  -o OUTPUT, --output OUTPUT
+                         specify    output    files     prefix    (default:
+                         stiction/test)
+  -i IDLE, --idle IDLE   specify   idle   interval   between   tests   (ms)
+                         (default: 1000)
+  -t TIME, --time TIME   specify the step time (ms) (default: 100)
+  -d DURATION, --duration DURATION
+                         specify the single  test  duration  (ms) (default:
+                         500)
+```
+
+## Measures
+
+Each test produce three csv file:
+- the head file contains the left power and the right power
+- the left file contains the left measures (elapsed time, number of pulses, power)
+- the right file contains the right measures (elapsed time, number of pulses, power)
 
 The measures gives the following parameters values for motor controllers
 
@@ -48,4 +88,4 @@ The measures gives the following parameters values for motor controllers
 | 21 | 34 | -18 | -39 |
 
 ---
-_Release 0.8.1_
+_Release 0.9.0_
