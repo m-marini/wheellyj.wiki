@@ -79,13 +79,21 @@ Each test produce three csv file:
 
 The measures gives the following parameters values for motor controllers
 
+### Stiction Results
+
+The stiction measures are:
+
+![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/issue-240.1/octave/stiction.svg)
+
+They generate the following paraemters
+
 | Left forward P0  | Left forward P1 | Left backward P0 | Left backward P1 |
 |-----------------:|----------------:|-----------------:|-----------------:|
-| 24 | 57 | -14 | -37 |
+| 24 | 75 | -14 | -80 |
 
 | Right forward P0  | Right forward P1 | Right backward P0 | Right backward P1 |
 |------------------:|-----------------:|------------------:|------------------:|
-| 21 | 34 | -18 | -39 |
+| 21 | 59 | -18 | -66 |
 
 ---
 _Release 0.9.0_
