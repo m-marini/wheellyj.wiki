@@ -86,7 +86,7 @@ The stiction measures are:
 ![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/issue-240.1/octave/stiction.svg)
 (produced by `octave/stiction.m`)
 
-They generate the following paraemters
+They generate the following parameters
 
 | Left forward P0  | Left forward P1 | Left backward P0 | Left backward P1 |
 |-----------------:|----------------:|-----------------:|-----------------:|
