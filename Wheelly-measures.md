@@ -84,6 +84,7 @@ The measures gives the following parameters values for motor controllers
 The stiction measures are:
 
 ![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/issue-240.1/octave/stiction.svg)
+(produced by `octave/stiction.m`)
 
 They generate the following paraemters
 
