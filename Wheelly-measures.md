@@ -90,11 +90,11 @@ They generate the following parameters
 
 | Left forward P0  | Left forward P1 | Left backward P0 | Left backward P1 |
 |-----------------:|----------------:|-----------------:|-----------------:|
-| 24 | 75 | -14 | -80 |
+| 50 | 75 | -49 | -65 |
 
 | Right forward P0  | Right forward P1 | Right backward P0 | Right backward P1 |
 |------------------:|-----------------:|------------------:|------------------:|
-| 21 | 59 | -18 | -66 |
+| 37 | 57 | -45 | -68 |
 
 ---
 _Release 0.9.0_
