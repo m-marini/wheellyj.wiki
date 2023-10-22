@@ -43,8 +43,8 @@ The `StictionMeasures` java application runs a sets of random test to measure th
 Its usege is
 ```
 usage: org.mmarini.wheelly.apps.StictionMeasures
-       [-h] [-v] [-s SERVER] [-p PORT] [-o OUTPUT] [-i IDLE]
-       [-t TIME] [-d DURATION] number
+       [-h] [-v] [-s SERVER] [-p PORT] [-o OUTPUT] [-w WAIT]
+       [-i INTERVAL] [-t THRESHOLD] number
 
 Run a session of measure tests.
 
@@ -62,12 +62,12 @@ named arguments:
   -o OUTPUT, --output OUTPUT
                          specify    output    files     prefix    (default:
                          stiction/test)
-  -i IDLE, --idle IDLE   specify   idle   interval   between   tests   (ms)
+  -w WAIT, --wait WAIT   specify   idle   interval   between   tests   (ms)
                          (default: 1000)
-  -t TIME, --time TIME   specify the step time (ms) (default: 100)
-  -d DURATION, --duration DURATION
-                         specify the single  test  duration  (ms) (default:
-                         500)
+  -i INTERVAL, --interval INTERVAL
+                         specify the step time (ms) (default: 100)
+  -t THRESHOLD, --threshold THRESHOLD
+                         specify the threshold pulses (default: 10)
 ```
 
 ## Measures
