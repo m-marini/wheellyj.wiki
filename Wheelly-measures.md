@@ -83,7 +83,7 @@ The measures gives the following parameters values for motor controllers
 
 The stiction measures are:
 
-![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction.svg)
+![Stiction result at 12V](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction.svg)
 (produced by `octave/stiction.m`)
 
 They generate the following parameters
@@ -95,6 +95,21 @@ They generate the following parameters
 | Right forward P0  | Right forward P1 | Right backward P0 | Right backward P1 |
 |------------------:|-----------------:|------------------:|------------------:|
 | 37 | 57 | -45 | -68 |
+
+The stiction measures are:
+
+![Stiction result at 8.6V](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction-vmin.svg)
+(produced by `octave/stiction.m`)
+
+They generate the following parameters
+
+| Left forward P0  | Left forward P1 | Left backward P0 | Left backward P1 |
+|-----------------:|----------------:|-----------------:|-----------------:|
+| 71 | 107 | -62 | -81 |
+
+| Right forward P0  | Right forward P1 | Right backward P0 | Right backward P1 |
+|------------------:|-----------------:|------------------:|------------------:|
+| 59 | 78 | -62| -92 |
 
 ---
 _Release 0.9.0_
