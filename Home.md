@@ -19,7 +19,7 @@ The ESP32 controller is driving all the units to allow the robot to collect the 
 
 The code of ESP32 controller is at [Wheellino project](https://github.com/m-marini/wheellino).
 
-The wiki of ESP32 controller is at [Wheellino wiki](https://github.com/m-marini/wheellino).
+The wiki of ESP32 controller is at [Wheellino wiki](https://github.com/m-marini/wheellino/wiki).
 
 ---
 _Release 0.8.1_
