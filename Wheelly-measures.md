@@ -79,11 +79,11 @@ Each test produce three csv file:
 
 The measures gives the following parameters values for motor controllers
 
-### Stiction Results
+### Stiction Results at 12V power supply
 
 The stiction measures are:
 
-![Stiction result at 12V](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction.svg)
+![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction.svg)
 (produced by `octave/stiction.m`)
 
 They generate the following parameters
@@ -96,9 +96,11 @@ They generate the following parameters
 |------------------:|-----------------:|------------------:|------------------:|
 | 37 | 57 | -45 | -68 |
 
+### Stiction Results at 8.5V power supply
+
 The stiction measures are:
 
-![Stiction result at 8.6V](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction-vmin.svg)
+![Stiction result](https://raw.githubusercontent.com/m-marini/wheellyj/master/octave/stiction-vmin.svg)
 (produced by `octave/stiction.m`)
 
 They generate the following parameters
