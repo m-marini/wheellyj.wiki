@@ -77,8 +77,12 @@ and specific parameters value for the state node behaviors.
 
 The halt state stops the robot and may activates the automatic movement of scanner.
 
-The `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant. 
-The `blocked` signal is generated when robot has obstacle contacts.
+Signals are:
+
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant. 
+- `frontBlocked` signal is generated when robot has front obstacle contact.
+- `rearBlocked` signal is generated when robot has rear obstacle contact.
+- `blocked` signal is generated when robot has both front and rear obstacle contacts.
 
 Parameter are:
 
@@ -92,9 +96,9 @@ Parameter are:
 
 The avoiding state moves the robot away from contact obstacle.
 
-The `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
-The `completed` signal is generated whenever the robot has no more obstacle contacts and at a safe distance from obstacles.
-The `blocked` signal is generated when robot cannot move anywhere.
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated whenever the robot has no more obstacle contacts and at a safe distance from obstacles.
+- `blocked` signal is generated when robot cannot move anywhere.
 
 Parameter are:
 
@@ -105,8 +109,11 @@ Parameter are:
 
 The exploring state moves the robot round the environment to explore the unknwon zones.
 
-The `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
-The `blocked` signal is generated when robot has obstacle contacts.
+The signals are:
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `frontBlocked` signal is generated when robot has front obstacle contact.
+- `rearBlocked` signal is generated when robot has rear obstacle contact.
+- `blocked` signal is generated when robot has both front and rear obstacle contacts.
 
 Parameter are:
 
