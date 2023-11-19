@@ -82,7 +82,7 @@ $y_s = y_r$
 ### Computational Limit Tests
 
 $\beta_l \rightarrow 0^+ \implies
- x_q = x_l - (y_l - y_q) \tan \beta_l$
+ x_q = x_l - (y_f - y_q) \tan \beta_l$
 
 $\beta_l \rightarrow (\frac{\pi}{2})^- \implies y_q = y_f - (x_l - x_q) \tan (\frac{\pi}{2} - \beta_l)$
 
