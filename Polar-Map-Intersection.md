@@ -81,10 +81,29 @@ $y_s = y_r$
 
 ### Computational Limit Tests
 
-$\beta_l \rightarrow 0^+ \implies
- x_q = x_l - (y_f - y_q) \tan \beta_l$
+$\beta_l \rightarrow 0^+$
 
-$\beta_l \rightarrow (\frac{\pi}{2})^- \implies y_q = y_f - (x_l - x_q) \tan (\frac{\pi}{2} - \beta_l)$
+$y_q = \frac{y_r \tan \beta - y_f \tan \beta_l}{\tan \beta - \tan \beta_l}$
+
+$x_q = x_l - (y_l - y_q) \tan \beta_l$
+
+| $x_l$ | $y_r$ | $y_f$ | $x_q$ | $y_q$ | $\beta$ | $\beta_l$ | $\alpha$ | $\alpha_r$ | $x_s$ | $y_s$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 0.5 | 1.5 | 4.738E-1 | 6.092E-4 | 3 | 1 | 1 | 2 | 0.5 | 7.509E-1 |
+
+---
+
+$\beta_l \rightarrow (\frac{\pi}{2})^-$
+
+$y_q = \frac{y_r \tan(\frac{\pi}{2}-\beta_l) - y_f \tan((\frac{\pi}{2}-\beta)}{\tan(\frac{\pi}{2}-\beta_l) -\tan((\frac{\pi}{2}-\beta)}$
+
+$x_q = x_l - \frac{y_l - y_q}{ \tan(\frac{\pi}{2}- \beta_l)}$
+
+| $x_l$ | $y_r$ | $y_f$ | $x_q$ | $y_q$ | $\beta$ | $\beta_l$ | $\alpha$ | $\alpha_r$ | $x_s$ | $y_s$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 0.5 | 1.5 | -28.11 | 6.092E-4 | 89 | 87 | 87 | 88 | 0.5 | 9.997E-1 |
+
+---
 
 $\beta_r \rightarrow 0^+ \implies x_q = x_l - (y_r - y_q) \tan \beta_r$
 
