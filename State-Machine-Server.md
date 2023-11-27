@@ -98,6 +98,7 @@ Parameter are:
 Variables are:
 
 - `<status-id>.scanTime` the last scanner time
+- `<status-id>.scanIndex` the next scan index [0 ... (sensorDirNumber - 1) * 2]
 
 ### Avoiding state `org.mmarini.wheelly.engines.AvoidingState`
 
@@ -164,4 +165,4 @@ onInit:
 ```
 
 ---
-_Release 0.9.0_
+_Release 0.10.1_
