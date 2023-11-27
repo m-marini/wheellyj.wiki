@@ -116,7 +116,7 @@ Parameter are:
 Variables are:
 
 - `<state-id>.escapeDirection` the escape direction (DEG)
-- `<state-id>.freePoint` the target move to free point to avoid obstacle
+- `<state-id>.freePoint` the safety point to move towards
 
 ### Exploring state `org.mmarini.wheelly.engines.ExploringState`
 
