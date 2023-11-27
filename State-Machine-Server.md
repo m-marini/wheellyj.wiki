@@ -72,6 +72,9 @@ flow:
 
 Each state is defined by the java implementation class, the onInit, onEntry, onExit commands
 and specific parameters value for the state node behaviors.
+Each state has the variables:
+
+- `<status-id>.entryTime` the entry time
 
 ### Halt state `org.mmarini.wheelly.engines.HaltState`
 
@@ -92,6 +95,10 @@ Parameter are:
 - `maxSensorDir` maximum scanner direction (DEG)
 - `sensorDirNumber` number of directions to scan
 
+Variables are:
+
+- `<status-id>.scanTime` the last scanner time
+
 ### Avoiding state `org.mmarini.wheelly.engines.AvoidingState`
 
 The avoiding state moves the robot away from contact obstacle.
@@ -104,6 +111,11 @@ Parameter are:
 
 - `timeout` timeout interval (ms)
 - `safeDistance`: the safe distance from obstacle (m)
+
+Variables are:
+
+- `<state-id>.escapeDirection` the escape direction (DEG)
+- `<state-id>.freePoint` the target move to free point to avoid obstacle
 
 ### Exploring state `org.mmarini.wheelly.engines.ExploringState`
 
