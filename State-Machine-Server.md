@@ -134,6 +134,26 @@ Parameter are:
 - `stopDistance` the stop distance distance from obstacles to stop the robot (m)
 - `turnDirectionRange`: turn direction range (DEG) to turn the robot, beyond which the robot move ahead
 
+### Select exploring point state `org.mmarini.wheelly.engines.ExploringPointState`
+
+The state selects the point of the unknown area to move towards.
+It searches for the unknown sector of the radar map at a distance greater than the minimum distance that can be reached directly from the robot's position.
+If it does not exist, it searches for the furthest reachable point.
+
+The signals are:
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated if the point exists.
+- `notFound` signal is generated if no points are founded.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `distance` the minimum distance of the point from the robot (m)
+
+Variable:
+
+- `target`:  the point of the unknown area to move towards
+
 ### Command specification
 
 Each command is specified by a sequence of operators.
