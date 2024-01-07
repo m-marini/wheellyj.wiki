@@ -137,6 +137,15 @@ Variable:
 
 - `target`:  the point of the unknown area to move towards
 
+### Clear radar map `org.mmarini.wheelly.engines.ClearMapState`
+
+The state clear the radar map.
+
+The signals are:
+- `completed` signal is generated if the point exists.
+
+No parameter required
+
 ### Command specification
 
 Each command is specified by a sequence of operators.
