@@ -118,22 +118,6 @@ Variables are:
 - `<state-id>.escapeDirection` the escape direction (DEG)
 - `<state-id>.freePoint` the safety point to move towards
 
-### Exploring state `org.mmarini.wheelly.engines.ExploringState`
-
-The exploring state moves the robot round the environment to explore the unknwon zones.
-
-The signals are:
-- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
-- `frontBlocked` signal is generated when robot has front obstacle contact.
-- `rearBlocked` signal is generated when robot has rear obstacle contact.
-- `blocked` signal is generated when robot has both front and rear obstacle contacts.
-
-Parameter are:
-
-- `timeout` timeout interval (ms)
-- `stopDistance` the stop distance distance from obstacles to stop the robot (m)
-- `turnDirectionRange`: turn direction range (DEG) to turn the robot, beyond which the robot move ahead
-
 ### Select exploring point state `org.mmarini.wheelly.engines.ExploringPointState`
 
 The state selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
