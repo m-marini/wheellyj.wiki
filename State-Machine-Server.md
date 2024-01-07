@@ -136,9 +136,7 @@ Parameter are:
 
 ### Select exploring point state `org.mmarini.wheelly.engines.ExploringPointState`
 
-The state selects the point of the unknown area to move towards.
-It searches for the unknown sector of the radar map at a distance greater than the minimum distance that can be reached directly from the robot's position.
-If it does not exist, it searches for the furthest reachable point.
+The state selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
 
 The signals are:
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
@@ -148,7 +146,8 @@ The signals are:
 Parameter are:
 
 - `timeout` timeout interval (ms)
-- `distance` the minimum distance of the point from the robot (m)
+- `maxDistance` the maximum distance of the point from the robot (m)
+- `safeDistance` the safe distance (m)
 
 Variable:
 
@@ -185,4 +184,4 @@ onInit:
 ```
 
 ---
-_Release 0.10.1_
+_Release 0.12.1_
