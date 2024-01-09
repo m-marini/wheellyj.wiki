@@ -112,11 +112,35 @@ Parameter are:
 
 - `timeout` timeout interval (ms)
 - `safeDistance`: the safe distance from obstacle (m)
+- `speed`: the escaping speed (pps)
 
 Variables are:
 
-- `<state-id>.escapeDirection` the escape direction (DEG)
-- `<state-id>.freePoint` the safety point to move towards
+- `<state-id>.frontContact` true if contact is frontal
+- `<state-id>.contactPoint` the robot location at contact
+- `<state-id>.contactDirection` the robot direction at contact point (DEG)
+- `<state-id>.safePoint` the safety point to move towards
+
+### Move to state `org.mmarini.wheelly.engines.MoveToState`
+
+The moveTo state moves the robot to a target location.
+The robot move at the maximum speed and gradualy decelerate to minimum speed of 10 pps when reaches 0.4 m from the safe distance.
+
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated whenever the robot reach the target
+- `blocked` signal is generated when robot cannot move anywhere.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `stopDistance`: the distance from target to stop the robot (m)
+- `maxSpeed`: the maximum moving speed speed (pps)
+- `x` the abscissa of target point
+- `y` the ordinata of target point
+
+Variables are:
+
+- `<state-id>.target` the target location
 
 ### Select exploring point state `org.mmarini.wheelly.engines.ExploringPointState`
 
