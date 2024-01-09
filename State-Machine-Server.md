@@ -76,9 +76,9 @@ Each state has the variables:
 
 - `<status-id>.entryTime` the entry time
 
-### Halt state `org.mmarini.wheelly.engines.HaltState`
+### HaltState
 
-The halt state stops the robot and may activates the automatic movement of scanner.
+The halt state `org.mmarini.wheelly.engines.HaltState` stops the robot and may activates the automatic movement of scanner.
 
 Signals are:
 
@@ -100,9 +100,9 @@ Variables are:
 - `<status-id>.scanTime` the last scanner time
 - `<status-id>.scanIndex` the next scan index [0 ... (sensorDirNumber - 1) * 2]
 
-### Avoiding state `org.mmarini.wheelly.engines.AvoidingState`
+### AvoidingState
 
-The avoiding state moves the robot away from contact obstacle.
+The avoiding state `org.mmarini.wheelly.engines.AvoidingState` moves the robot away from contact obstacle.
 
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
 - `completed` signal is generated whenever the robot has no more obstacle contacts and at a safe distance from obstacles.
@@ -121,9 +121,9 @@ Variables are:
 - `<state-id>.contactDirection` the robot direction at contact point (DEG)
 - `<state-id>.safePoint` the safety point to move towards
 
-### Move to state `org.mmarini.wheelly.engines.MoveToState`
+### MoveToState
 
-The moveTo state moves the robot to a target location.
+The move to state `org.mmarini.wheelly.engines.MoveToState` moves the robot to a target location.
 The robot move at the maximum speed and gradualy decelerate to minimum speed of 10 pps when reaches 0.4 m from the safe distance.
 
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
@@ -142,9 +142,9 @@ Variables are:
 
 - `<state-id>.target` the target location
 
-### Select exploring point state `org.mmarini.wheelly.engines.ExploringPointState`
+### ExploringPointState
 
-The state selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
+The select exploring point state `org.mmarini.wheelly.engines.ExploringPointState` selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
 
 The signals are:
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
@@ -161,9 +161,9 @@ Variable:
 
 - `target`:  the point of the unknown area to move towards
 
-### Clear radar map `org.mmarini.wheelly.engines.ClearMapState`
+### ClearMapState
 
-The state clear the radar map.
+The clear radar map state `org.mmarini.wheelly.engines.ClearMapState` clears the radar map.
 
 The signals are:
 - `completed` signal is generated if the point exists.
