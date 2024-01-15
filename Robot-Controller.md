@@ -128,7 +128,7 @@ Reconnect --> SetCloseTrue1
 
 ```
 
-## Processo lettura
+## Reading process
 
 ```mermaid
 flowchart TD
@@ -147,7 +147,7 @@ ReadStatus -- Error --> SetRepeatFalse --> EndRepeat
 EndRepeat --> IsExit
 ```
 
-## Processo inferenziale
+## Inferential process
 
 ```mermaid
 flowchart TD
