@@ -81,9 +81,7 @@ SetCommand[COMMMAND]
 SetCommand1[COMMAND]
 SetWaiting[WAITING]
 SetClosing[CLOSING]
-SetClosing1[CLOSING]
 SetClosing2[CLOSING]
-SetClosing4[CLOSING]
 SetClosing5[CLOSING]
 SetWaitingRetry[WAITING_RETRY]
 SetWaitingRetry1[WAITING_RETRY]
@@ -108,6 +106,8 @@ CheckStatus -- CONFIGURING --> Configure -- OK --> SetCloseFalse --> SetOpenTrue
 Configure -- Error --> SetClosing --> End1
 
 CheckStatus -- COMMAND\n and not close --> HandleCommand -- OK --> SetWaiting --> End1
+
+HandleCommand -- Error --> SetClosing2 --> End1
 
 CheckStatus -- WAITING \nand not close --> Wait --> SetCommand1--> End1
 
