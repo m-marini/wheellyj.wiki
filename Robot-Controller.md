@@ -1,20 +1,20 @@
-Il controller è costituito da 4 processi di controllo.
+The controller consists of 4 control processes.
 
-Il processo di shutdown consiste nella chiusura della comunicazione e dei processi attivi.
-Ha priorità su tutti gli altri e una volta completato il controller non può esser più attivato.
+The shutdown process consists of closing communication and active processes.
+It has priority over all the others and once completed the controller can no longer be activated.
 
-Il processo di inizializzazione consiste nell'instaurazione del collegamento con il robot, la configurazione dello stessp.
-Durante il processo di inizializzazione gli altri processi vengono interrotti fino al completamento dello stesso.
-L'inizializzazione avviene alla partenza del controller e ogni volta che la connessione viene persa.
+The initialization process consists of establishing the connection with the robot and configuring it.
+During the initialization process, other processes are interrupted until the initialization process is completed.
+Initialization occurs when the controller starts and whenever the connection is lost.
 
-Il processo di invio comandi interviene ad intervalli prestabiliti controllando se è necessario inviare nuovi comandi per
-mantenere sempre il robot allineato ai comandi richiesti (movimento, halt, scanner).
-Ogni volta che lo stato richiesto è diverso da quello inviato in precedenza o quando è trascorso un tempo superiore a quello di invio comandi
-il processo invia i nuovi comandi al robot.
+The command sending process intervenes at pre-established intervals, checking whether new commands need to be sent
+always keep the robot aligned with the required commands (move, halt, scan).
+Whenever the requested status is different from the one previously sent or when more time than the command sending time has elapsed
+the process sends new commands to the robot.
 
-Il processo di aggiornamento dello stato riceve lo stato del robot aspettando un intervallo minimo e notifica il nuovo stato.
+The state update process receives the robot state by waiting a minimum interval and notifies the new state.
 
-I processi di invio comandi e aggiornamento dello stato sono attivi solo se la connessione con il robot è attiva.
+The processes of sending commands and updating the status are active only if the connection with the robot is active.I processi di invio comandi e aggiornamento dello stato sono attivi solo se la connessione con il robot è attiva.
 
 E' necessario disaccoppiare i processi di controllo da quelli inferenziali in quanto possono avere tempi di elaborazione diversi.
 I tempi di reazione dei processi di controllo devono essere i più veloci possibili, mentre quelli di elaborazione inferenziale possono essere più lenti.
