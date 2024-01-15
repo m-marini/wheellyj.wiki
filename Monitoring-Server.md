@@ -2,25 +2,26 @@
 After installed the application run the command:
 
 ```bash
-java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.MatrixMonitor -r <robot ip address>
+java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.MatrixMonitor
 ```
 
 the options are
 
 ```bash
-> java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.MatrixMonitor -h
+> java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.MatrixMonitor -h
 usage: org.mmarini.wheelly.apps.MatrixMonitor
-       [-h] [--version] -r ROBOTHOST [-p PORT]
+       [-h] [--version] [-c CONFIG] [-d DUMP]
 
-Run a session of interaction between robot and environment.
+Run manual control robot.
 
 named arguments:
   -h, --help             show this help message and exit
   --version              show current version
-  -r ROBOTHOST, --robotHost ROBOTHOST
-                         specify robot host
-  -p PORT, --port PORT   specify robot port (default: 22)
+  -c CONFIG, --config CONFIG
+                         specify yaml configuration file (default: monitor.
+                         yml)
+  -d DUMP, --dump DUMP   specify dump signal file
 ```
 
 ---
-_Release 0.5.2_
+_Release 0.12.1_
