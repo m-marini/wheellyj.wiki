@@ -2,31 +2,30 @@
 After installed the application run the command:
 
 ```bash
-java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.RobotExecutor
+java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.RobotExecutor
 ```
 
 the options are
 
 ```bash
-> java -classpath lib/wheelly-0.5.0.jar org.mmarini.wheelly.apps.RobotExecutor -h
+> java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.RobotExecutor -h
 usage: org.mmarini.wheelly.apps.RobotExecutor
-       [-h] [-v] [-r ROBOT] [-a AGENT] [-s] [-t TIME]
+       [-h] [-v] [-c CONFIG] [-s] [-t LOCALTIME] [-d DUMP]
 
 Run a session of interaction between robot and environment.
 
 named arguments:
   -h, --help             show this help message and exit
   -v, --version          show current version
-  -r ROBOT, --robot ROBOT
-                         specify robot  yaml  configuration  file (default:
-                         robot.yml)
-  -a AGENT, --agent AGENT
-                         specify agent  yaml  configuration  file (default:
-                         agent.yml)
+  -c CONFIG, --config CONFIG
+                         specify   yaml   configuration    file   (default:
+                         executor.yml)
   -s, --silent           specify  silent  closing   (no   window  messages)
                          (default: false)
-  -t TIME, --time TIME   specify number  of  seconds  of  session  duration
+  -t LOCALTIME, --localTime LOCALTIME
+                         specify number  of  seconds  of  session  duration
                          (default: 43200)
+  -d DUMP, --dump DUMP   specify dump signal file
 ```
 
 ### State machine agent
