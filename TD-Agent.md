@@ -1,27 +1,45 @@
 
 ```mermaid
 flowchart LR
+
+subgraph Env
+EnvironmentProc
 Sensors
-Environment
+Actuators
+end
+
+subgraph Agent
+
+Actor
 Preprocessor
+Trainer
+
+subgraph NN
 NNLayers
 CriticLayer
 ActorLayer
-Trainer
+end
 
-Sensors -- signals --> Environment
-Environment -- signals --> Preprocessor
-Environment -- reward --> Trainer
-Preprocessor -- states --> NNLayers
-subgraph NN
+end
+
+Sensors -- signals --> EnvironmentProc
+
+EnvironmentProc -- reward --> Trainer
+EnvironmentProc -- state --> Preprocessor
+EnvironmentProc-- actions --> Actuators
+
+Preprocessor -- state --> NNLayers
+
+Trainer -- corrections --> NN
+
+Actor -- actions --> EnvironmentProc
+
 NNLayers --> CriticLayer
 NNLayers --> ActorLayer
-end
+
 CriticLayer -- advantagePrediction --> Trainer
-ActorLayer -- actionsPolicy --> TDAgent
 ActorLayer -- actionsPolicy --> Trainer
-TDAgent -- actions -->Environment
-Trainer -- corrections --> NN
-Environment -- actions --> Actuators
+ActorLayer -- actionsPolicy --> Actor
+
 
 ```
