@@ -10,23 +10,18 @@ java -classpath lib/wheelly-0.6.0.jar org.mmarini.wheelly.app.Wheelly -k <path>
 
 Three main parameters control reinforcement learning.
 
-### Learning rate `criticAlpha`
+### Learning rate `trainingAlpha`
 
-The `criticAlpha` $\alpha_c$ parameter controls the amount of changes in the agent's critical neural network.
-The critic estimates the agent's behaviors by predicting the residual advantage value of an environmental state.
+The `trainingAlpha` $\alpha$ parameter controls the amount of changes in the neural network.
 
-__A small value of `criticAlpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
+The critic estimates the agent's behaviors by predicting the residual advantage value of the environmental state.
+The actor estimates the probability distributions of the actions to be performed in the given environmental state.
+
+__A small value of `alpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
 
 On the other hand, __a great value produces great changes by reducing the number of steps required to find the optimal solution but may fail to converge because it cannot modify the network in a fine way.__
 
 A wrong prediction causes bad `delta` correction values and wrong behaviors.
-
-### Learning rate `policyAlpha`
-
-The `policyAlpha` $\alpha_p$ parameter controls the amount of changes in the agent actor's neural network.
-The actor estimates the probability distributions of the actions to be performed in a given environmental state.
-
-The changes are proportional to `policyAlpha`, __a small value produces small changes and can converge towards optimal solutions, but requires many steps increasing the training time; a large value produces large changes by reducing the number of steps but may not converge towards a solution__.
 
 ### Temporal difference parameter `lambda`
 
