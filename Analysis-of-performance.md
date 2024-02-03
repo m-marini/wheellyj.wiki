@@ -153,4 +153,4 @@ In this case the network fails to further optimize the behavior.
 In these cases, if the behavior is not optimal enough, it is necessary to review the architecture of the neural network.
 
 ---
-_Release 0.6.0_
+_Release 0.14.0_
