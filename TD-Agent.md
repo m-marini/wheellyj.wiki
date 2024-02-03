@@ -14,33 +14,33 @@ Actor
 Preprocessor
 Trainer
 
-subgraph NN
-NNLayers
-CriticLayer
-ActorLayer
+subgraph NN[Neural Network]
+NNLayers[States\nLayers]
+CriticLayer[Critic\nLayer]
+ActorLayer[Actor\nLayer]
 end
 
 end
 
-Sensors -- signals --> EnvironmentProc
+Sensors -->|signals| EnvironmentProc
 
-EnvironmentProc -- state,reward --> Trainer
-EnvironmentProc -- state --> Preprocessor
-EnvironmentProc-- commands--> Actuators
+EnvironmentProc -->|state, reward| Trainer
+EnvironmentProc -->|state| Preprocessor
+EnvironmentProc -->|commands| Actuators
 
-Preprocessor -- state --> NNLayers
+Preprocessor -->|state| NNLayers
 
 Trainer -- corrections --> NN
 
-Actor -- actions --> EnvironmentProc
-Actor -- actions --> Trainer
+Actor -->|actions| EnvironmentProc
+Actor -->|actions| Trainer
 
 NNLayers --> CriticLayer
 NNLayers --> ActorLayer
 
-CriticLayer -- advantagePrediction --> Trainer
-ActorLayer -- actionsPolicy --> Trainer
-ActorLayer -- actionsPolicy --> Actor
+CriticLayer -->|residual\nadvantage\nprediction | Trainer
+ActorLayer -->|action\npolicy| Trainer
+ActorLayer -->|action\npolicy| Actor
 ```
 
 ## Environment management process
@@ -69,3 +69,7 @@ The other set of values ​​generated represent the policy of actions to be ta
 This policy is nothing more than the distribution of probabilities of random choice of possible actions.
 
 The network consists of a signal processing part and two output layers for two actor/critic signals.
+
+### Actor
+
+The actor has the task of generating the actions randomly with a probability of choice given by the policy.
