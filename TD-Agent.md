@@ -24,7 +24,7 @@ end
 
 Sensors -- signals --> EnvironmentProc
 
-EnvironmentProc -- reward --> Trainer
+EnvironmentProc -- state,reward --> Trainer
 EnvironmentProc -- state --> Preprocessor
 EnvironmentProc-- actions --> Actuators
 
@@ -33,6 +33,7 @@ Preprocessor -- state --> NNLayers
 Trainer -- corrections --> NN
 
 Actor -- actions --> EnvironmentProc
+Actor -- actions --> Trainer
 
 NNLayers --> CriticLayer
 NNLayers --> ActorLayer
