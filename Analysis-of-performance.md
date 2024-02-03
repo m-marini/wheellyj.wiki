@@ -17,7 +17,7 @@ The `trainingAlpha` $\alpha$ parameter controls the amount of changes in the neu
 The critic estimates the agent's behaviors by predicting the residual advantage value of the environmental state.
 The actor estimates the probability distributions of the actions to be performed in the given environmental state.
 
-__A small value of `alpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
+__A small value of `trainingAlpha` produces small changes on the neural network and can converge towards the optimal solution, but requires a large number of steps increasing the learning time.__
 
 On the other hand, __a great value produces great changes by reducing the number of steps required to find the optimal solution but may fail to converge because it cannot modify the network in a fine way.__
 
@@ -54,7 +54,7 @@ The main indicator of an agent's performance is the reward.
 The agent's goal is to maximize average rewards over the long time.
 
 __A decreasing trend indicates that the agent does not find the optimal solution and is behaving worse and worse.
-Possible causes of this behavior are the incorrect learning rate `criticAlpha` and` policyAlpha` parameters or the `lambda` parameter of the temporal difference.__
+Possible causes of this behavior are the incorrect learning rate `trainingAlpha` parameter or the `lambda` parameter of the temporal difference.__
 
 ### Discount rewards
 
@@ -74,8 +74,6 @@ The time elapsed from the start of training and the first time the discount retu
 
 But exceeding the threshold cannot alone be considered an indicator of improvement, it could in fact be a completely random or temporary fact.
 It is therefore also necessary to analyze the time in which the average rewrds remains above the threshold and the frequency with which it exceeds such threshold.
-
-
 
 ### Policy statistics
 
