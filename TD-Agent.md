@@ -30,7 +30,7 @@ EnvironmentProc -->|commands| Actuators
 
 Preprocessor -->|state| NNLayers
 
-Trainer -- corrections --> NN
+Trainer -->|changes| NN
 
 Actor -->|actions| EnvironmentProc
 Actor -->|actions| Trainer
@@ -73,3 +73,10 @@ The network consists of a signal processing part and two output layers for two a
 ### Actor
 
 The actor has the task of generating the actions randomly with a probability of choice given by the policy.
+
+### Trainer
+
+Finally we have the trainer who, with the reward signals, the critic's predictions, the action policy, the action chosen by the actor, calculates the error used to train the neural network.
+
+---
+_Release 0.14.0_
