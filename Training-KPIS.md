@@ -1,3 +1,5 @@
+## TDAgent
+
 The TDAgent generates the following kpis
 
 | Key             | Values                            |
@@ -13,8 +15,24 @@ The TDAgent generates the following kpis
 | layers0.*       | the network layer values at t0    |
 | layers1.*       | the network layer values at t1    |
 | trainedLayers.* | the network layer values at t1    |
+| grads0.*        | the network layer gradients at t0 |
 | deltas.*        | the network delta layers at t0    |
-| params0.*       | the network parameters at t0      |
+| trainedParams.* | the trained network parameters    |
+
+## Batch trainer
+
+The batch trainer generates the following kpis
+
+| Key             | Values                            |
+|-----------------|-----------------------------------|
+| delta           | the delta value (error) at t0     |
+| deltaPhase1     | the delta value (error) at phase1 |
+| layers0.*       | the network layer values at t0    |
+| grads0.*        | the network layer gradients at t0 |
+| deltas.*        | the network delta layers at t0    |
+| trainedLayers.* | the network layer values at t1    |
+| avgReward       | the average reward at t0          |
+
 
 ---
 _Release 0.15.0_
