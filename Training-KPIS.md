@@ -14,7 +14,7 @@ The TDAgent generates the following kpis
 | layers1.*       | the network layer values at t1    |
 | trainedLayers.* | the network layer values at t1    |
 | deltas.*        | the network delta layers at t0    |
-| weights.*       | the network weights at t0         |
+| params0.*       | the network parameters at t0      |
 
 ---
 _Release 0.15.0_
