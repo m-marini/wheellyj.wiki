@@ -105,7 +105,33 @@ E.g.
 
 Let the input signal be made up of a signal a of dimensions 3.
 
-The output signal will therefore be made up of 3 features where the value is 1 if the input is not equal 0
+The output signal will therefore be made up of 3 features where the value is 1 if the input is not equal to 0
+
+|  a | out |
+|----|-----|
+| a0 | !a0 |
+| a1 | !a1 |
+| a2 | !a1 |
+
+### AndProcessor
+
+The implementing class is `org.mmarini.rl.processors.AndProcessor`.
+
+The preprocessor transforms a set of input signals into a feature vector, each feature represents the intersection of input signal not equals to 0.
+
+The input signals must have the same dimensions
+
+E.g.
+
+Let the input signal be made up of signals a and b of dimensions 3.
+
+The output signal will therefore be made up of 3 features where the value is 1 if all the respective dimension inputs is not equal 0
+
+|  a |  b |    out   |
+|----|----|----------|
+| a0 | b0 | a0 && b0 |
+| a1 | b2 | a1 && b2 |
+| a2 | b2 | a1 && b2 |
 
 ## Neural network
 
