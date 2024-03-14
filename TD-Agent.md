@@ -58,6 +58,44 @@ The preprocessor has the task of transforming the state signals produced by the 
 
 The transformation can be for example the normalization of sensor signals or binary values coding (coarse or tiles coding).
 
+The preprocessor available are
+
+### PartitionProcessor
+
+The implementing class is `org.mmarini.rl.processors.PartitionProcessor`.
+
+the preprocessor transforms the integer or float input signals into a feature vector, each feature represents the classification for each dimension of the input signals.
+
+E.g.
+
+Let the input signal be made up of two signals a,b of dimensions 2 and 3 respectively.
+
+We want the input signals to be classified into 3 and 4 classes respectivly.
+
+The output signal will therefore be made up of 2 x 3 features for signal a and 3 x 4 features for signal b as follows
+
+| signal | dimension | class |
+|:------:|:---------:|:-----:|
+|    a   |     0     |   0   |
+|    a   |     0     |   1   |
+|    a   |     0     |   2   |
+|    a   |     1     |   0   |
+|    a   |     1     |   1   |
+|    a   |     1     |   2   |
+|    b   |     0     |   0   |
+|    b   |     0     |   1   |
+|    b   |     0     |   2   |
+|    b   |     0     |   3   |
+|    b   |     1     |   0   |
+|    b   |     1     |   1   |
+|    b   |     1     |   2   |
+|    b   |     1     |   3   |
+|    b   |     2     |   0   |
+|    b   |     2     |   1   |
+|    b   |     2     |   2   |
+|    b   |     2     |   3   |
+
+
 ## Neural network
 
 The main heart of the agent is the neural network that processes the input signals to produce the output signals of the actor/critic TD learning method.
