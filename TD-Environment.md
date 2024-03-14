@@ -8,6 +8,38 @@ Different environments are implemented that map the signals in different ways.
 
 The polar environment are implemented by `org.mmarini.wheelly.envs.PolarRobotEnv` class.
 
+The signals generated are:
+
+### sensor
+
+The relative direction of sensor in degrees as single float value of degrees from -90 to 90 DEG
+
+### distance
+
+The distance of echo signal as single float value of meters from 0 to 10 m
+
+### canMoveStates
+
+The flag of move ability as single integer (0, 7) value 
+
+| Value | Descr |
+|------:|-------|
+|     0 | Cannot move anywhere with front contact |
+|     1 | Can move backward with front contact |
+|     2 | Can move forward with front contact |
+|     3 | Can move anywhere |
+|     4 | Cannot move anywhere without front contact |
+|     5 | Can move backward without front contact |
+
+### knownSectors
+
+The known sector flag as `n` integer values (0, 1)
+One for each sector of the polar map
+
+### sectorDistance
+
+The distance in meters of the sectors known as `n` float values ​​from 0 to maximum distance of radar echo
+One for each sector of the polar map
 
 ---
 _Release 0.16.1_
