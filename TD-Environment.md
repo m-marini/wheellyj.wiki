@@ -20,7 +20,7 @@ The distance of echo signal as single float value of meters from 0 to 10 m
 
 ### canMoveStates
 
-The flag of move ability as single integer (0, 7) value 
+The flag of move ability as single integer (0, 5) value 
 
 | Value | Descr |
 |------:|-------|
