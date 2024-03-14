@@ -95,6 +95,17 @@ The output signal will therefore be made up of 2 x 3 features for signal a and 3
 |    b   |     2     |   2   |
 |    b   |     2     |   3   |
 
+### NotProcessor
+
+The implementing class is `org.mmarini.rl.processors.NotProcessor`.
+
+The preprocessor transforms a single input signal into a feature vector, each feature represents the negation of input signal.
+
+E.g.
+
+Let the input signal be made up of a signal a of dimensions 3.
+
+The output signal will therefore be made up of 3 features where the value is 1 if the input is not equal 0
 
 ## Neural network
 
