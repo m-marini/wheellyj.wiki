@@ -137,8 +137,11 @@ The output signal will therefore be made up of 3 features where the value is 1 i
 
 The implementing class is `org.mmarini.rl.processors.MaskedTilesVectorProcessor`.
 
-The preprocessor transforms a contiuous input signal a tiles binary features vector.
+The preprocessor transforms a contiuous input signal into a tiles binary features vector.
 Each dimension of the input signal is individually coded with 4 tiling.
+Each coded dimension is then masked by a mask signal.
+
+This processor is used to encode the sectors of the polar map where each dimension contains the distance of the closest obstacle in each sector, all masked by the empty sector signal.
 
 E.g.
 
