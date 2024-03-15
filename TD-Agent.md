@@ -133,6 +133,43 @@ The output signal will therefore be made up of 3 features where the value is 1 i
 | a1 | b2 | a1 && b2 |
 | a2 | b2 | a1 && b2 |
 
+### MaskedTilesVectorProcessor
+
+The implementing class is `org.mmarini.rl.processors.MaskedTilesVectorProcessor`.
+
+The preprocessor transforms a contiuous input signal a tiles binary features vector.
+Each dimension of the input signal is individually coded with 4 tiling.
+
+E.g.
+
+Let the input signal be made up of 2 dimensions with values between 0 to 4.
+
+We want the input signal to be coded by 4 tiles.
+
+Each dimension then is coded by 4 * 4 = 16 features. The output signal therefore will be made up of 32 features.
+
+The receptive fields of each dimension are
+
+| Tiling | Tile | Receptive field |
+|:------:|:----:|----------------:|
+|    0   |   0  |      0 - 1      |
+|    0   |   1  |      1 - 2      |
+|    0   |   2  |      2 - 3      |
+|    0   |   3  |      3 - 4      |
+|    1   |   0  |   0.25 - 1.25   |
+|    1   |   1  |   1.25 - 2.25   |
+|    1   |   2  |   2.25 - 3.25   |
+|    1   |   3  |   3.25 - 4      |
+|    2   |   0  |    0.5 - 1.5    |
+|    2   |   1  |    1.5 - 2.5    |
+|    2   |   2  |    2.5 - 3.5    |
+|    2   |   3  |    3.5 - 4      |
+|    3   |   0  |   0.75 - 1.75   |
+|    3   |   1  |   1.75 - 2.75   |
+|    3   |   2  |   2.75 - 3.75   |
+|    3   |   3  |   3.75 - 4      |
+
+
 ## Neural network
 
 The main heart of the agent is the neural network that processes the input signals to produce the output signals of the actor/critic TD learning method.
