@@ -151,7 +151,7 @@ Each dimension then is coded by 4 * 4 = 16 features. The output signal therefore
 The receptive fields of each dimension are
 
 | Tiling | Tile | Receptive field |
-|:------:|:----:|----------------:|
+|:------:|:----:|:---------------:|
 |    0   |   0  |      0 - 1      |
 |    0   |   1  |      1 - 2      |
 |    0   |   2  |      2 - 3      |
@@ -168,7 +168,6 @@ The receptive fields of each dimension are
 |    3   |   1  |   1.75 - 2.75   |
 |    3   |   2  |   2.75 - 3.75   |
 |    3   |   3  |   3.75 - 4      |
-
 
 ## Neural network
 
