@@ -172,6 +172,25 @@ The receptive fields of each dimension are
 |    3   |   2  |   2.75 - 3.75   |
 |    3   |   3  |   3.75 - 4      |
 
+### BinaryDecodeProcessor
+
+The implementing class is `org.mmarini.rl.processors.BinaryDecodeProcessor`.
+
+The preprocessor transforms a list of integer input signals into a single decoded input signal
+The input signals must have the same shapes.
+Each output value dimension contains the unique value of the combination of its input dimensions.
+
+E.g.
+
+Let the input signals consist of two vectors `a` and `b` each of two dimensions with 3 and 2 integer possible values ​​between 0, 2 and 0, 1 respectively.
+
+Each dimension of output signal then has 3 x 2 = 6 possible values between 0 and 5.
+
+|   a   |   b   |                out             |
+|:-----:|:-----:|:------------------------------:|
+| (0,1) | (0,0) | (0 + 3 * 0, 1 + 0 * 3) = (0,1) |
+| (1,2) | (1,1) | (1 + 1 * 3, 2 + 1 * 3) = (4,5) |
+
 ## Neural network
 
 The main heart of the agent is the neural network that processes the input signals to produce the output signals of the actor/critic TD learning method.
