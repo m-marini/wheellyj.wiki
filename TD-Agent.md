@@ -172,9 +172,9 @@ The receptive fields of each dimension are
 |    3   |   2  |   2.75 - 3.75   |
 |    3   |   3  |   3.75 - 4      |
 
-### BinaryDecodeProcessor
+### DecodeProcessor
 
-The implementing class is `org.mmarini.rl.processors.BinaryDecodeProcessor`.
+The implementing class is `org.mmarini.rl.processors.DecodeProcessor`.
 
 The preprocessor transforms a list of integer input signals into a single decoded input signal
 The input signals must have the same shapes.
