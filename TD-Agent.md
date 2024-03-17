@@ -60,40 +60,6 @@ The transformation can be for example the normalization of sensor signals or bin
 
 The preprocessor available are
 
-### PartitionProcessor
-
-The implementing class is `org.mmarini.rl.processors.PartitionProcessor`.
-
-the preprocessor transforms the integer or float input signals into a feature vector, each feature represents the classification for each dimension of the input signals.
-
-E.g.
-
-Let the input signal be made up of two signals a,b of dimensions 2 and 3 respectively.
-
-We want the input signals to be classified into 3 and 4 classes respectivly.
-
-The output signal will therefore be made up of 2 x 3 features for signal a and 3 x 4 features for signal b as follows
-
-| signal | dimension | class |
-|:------:|:---------:|:-----:|
-|    a   |     0     |   0   |
-|    a   |     0     |   1   |
-|    a   |     0     |   2   |
-|    a   |     1     |   0   |
-|    a   |     1     |   1   |
-|    a   |     1     |   2   |
-|    b   |     0     |   0   |
-|    b   |     0     |   1   |
-|    b   |     0     |   2   |
-|    b   |     0     |   3   |
-|    b   |     1     |   0   |
-|    b   |     1     |   1   |
-|    b   |     1     |   2   |
-|    b   |     1     |   3   |
-|    b   |     2     |   0   |
-|    b   |     2     |   1   |
-|    b   |     2     |   2   |
-|    b   |     2     |   3   |
 
 ### NotProcessor
 
@@ -133,6 +99,78 @@ The output signal will therefore be made up of 3 features where the value is 1 i
 | a1 | b2 | a1 && b2 |
 | a2 | b2 | a1 && b2 |
 
+### DecodeProcessor
+
+The implementing class is `org.mmarini.rl.processors.DecodeProcessor`.
+
+The preprocessor transforms a list of integer input signals into a single decoded input signal
+The input signals must have the same shapes.
+Each output value dimension contains the unique value of the combination of its input dimensions.
+
+E.g.
+
+Let the input signals consist of two vectors `a` and `b` each of two dimensions with 3 and 2 integer possible values ​​between 0, 2 and 0, 1 respectively.
+
+Each dimension of output signal then has 3 x 2 = 6 possible values between 0 and 5.
+
+| a0 | b0 |      out0     | a1 | b1 |      out1     |
+|:--:|:--:|:-------------:|:--:|:--:|:-------------:|
+|  0 |  0 | 0 + 3 * 0 = 0 |  1 |  0 | 1 + 3 * 0 = 1 |
+|  1 |  1 | 1 + 3 * 1 = 4 |  2 |  1 | 2 + 3 * 1 = 5 |
+
+
+### FeaturesProcessor
+
+The implementing class is `org.mmarini.rl.processors.FeaturesProcessor`.
+
+The preprocessor transforms a integer input signals into features vector.
+Each input dimension value is transformed into features vectors.
+
+E.g.
+
+Let the input signals consist of vector `a` of two dimensions with 3 integer possible values ​​between 0, 2.
+
+Than the output signal is composed of a matrix of 2 x 3 binary values
+
+| a | out | out | out |
+|:-:|:---:|:---:|:---:|
+| 0 |  1  |  0  |  0  |
+| 2 |  0  |  0  |  1  |
+
+### ~~PartitionProcessor~~
+
+The implementing class is `org.mmarini.rl.processors.PartitionProcessor`.
+
+the preprocessor transforms the integer or float input signals into a feature vector, each feature represents the classification for each dimension of the input signals.
+
+E.g.
+
+Let the input signal be made up of two signals a,b of dimensions 2 and 3 respectively.
+
+We want the input signals to be classified into 3 and 4 classes respectivly.
+
+The output signal will therefore be made up of 2 x 3 features for signal a and 3 x 4 features for signal b as follows
+
+| signal | dimension | class |
+|:------:|:---------:|:-----:|
+|    a   |     0     |   0   |
+|    a   |     0     |   1   |
+|    a   |     0     |   2   |
+|    a   |     1     |   0   |
+|    a   |     1     |   1   |
+|    a   |     1     |   2   |
+|    b   |     0     |   0   |
+|    b   |     0     |   1   |
+|    b   |     0     |   2   |
+|    b   |     0     |   3   |
+|    b   |     1     |   0   |
+|    b   |     1     |   1   |
+|    b   |     1     |   2   |
+|    b   |     1     |   3   |
+|    b   |     2     |   0   |
+|    b   |     2     |   1   |
+|    b   |     2     |   2   |
+|    b   |     2     |   3   |
 ### MaskedTilesVectorProcessor
 
 The implementing class is `org.mmarini.rl.processors.MaskedTilesVectorProcessor`.
@@ -171,26 +209,6 @@ The receptive fields of each dimension are
 |    3   |   1  |   1.75 - 2.75   |
 |    3   |   2  |   2.75 - 3.75   |
 |    3   |   3  |   3.75 - 4      |
-
-### DecodeProcessor
-
-The implementing class is `org.mmarini.rl.processors.DecodeProcessor`.
-
-The preprocessor transforms a list of integer input signals into a single decoded input signal
-The input signals must have the same shapes.
-Each output value dimension contains the unique value of the combination of its input dimensions.
-
-E.g.
-
-Let the input signals consist of two vectors `a` and `b` each of two dimensions with 3 and 2 integer possible values ​​between 0, 2 and 0, 1 respectively.
-
-Each dimension of output signal then has 3 x 2 = 6 possible values between 0 and 5.
-
-|   a   |   b   |                out             |
-|:-----:|:-----:|:------------------------------:|
-| (0,1) | (0,0) | (0 + 3 * 0, 1 + 0 * 3) = (0,1) |
-| (1,2) | (1,1) | (1 + 1 * 3, 2 + 1 * 3) = (4,5) |
-
 ## Neural network
 
 The main heart of the agent is the neural network that processes the input signals to produce the output signals of the actor/critic TD learning method.
