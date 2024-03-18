@@ -137,78 +137,20 @@ Than the output signal is composed of a matrix of 2 x 3 binary values
 | 0 |  1  |  0  |  0  |
 | 2 |  0  |  0  |  1  |
 
-### ~~PartitionProcessor~~
+### PartitionProcessor
 
 The implementing class is `org.mmarini.rl.processors.PartitionProcessor`.
 
-the preprocessor transforms the integer or float input signals into a feature vector, each feature represents the classification for each dimension of the input signals.
+The preprocessor transforms the integer or float input signals into a class vector of integer, each value represents the classification for each dimension of the input signals.
 
 E.g.
 
-Let the input signal be made up of two signals a,b of dimensions 2 and 3 respectively.
+Let the input signal be made up of signal a of dimensions 2.
 
-We want the input signals to be classified into 3 and 4 classes respectivly.
+We want the input signals to be classified into 4 classes.
 
-The output signal will therefore be made up of 2 x 3 features for signal a and 3 x 4 features for signal b as follows
+The output signal will therefore be made up of 2 values in the range 0, ..., 3
 
-| signal | dimension | class |
-|:------:|:---------:|:-----:|
-|    a   |     0     |   0   |
-|    a   |     0     |   1   |
-|    a   |     0     |   2   |
-|    a   |     1     |   0   |
-|    a   |     1     |   1   |
-|    a   |     1     |   2   |
-|    b   |     0     |   0   |
-|    b   |     0     |   1   |
-|    b   |     0     |   2   |
-|    b   |     0     |   3   |
-|    b   |     1     |   0   |
-|    b   |     1     |   1   |
-|    b   |     1     |   2   |
-|    b   |     1     |   3   |
-|    b   |     2     |   0   |
-|    b   |     2     |   1   |
-|    b   |     2     |   2   |
-|    b   |     2     |   3   |
-### MaskedTilesVectorProcessor
-
-The implementing class is `org.mmarini.rl.processors.MaskedTilesVectorProcessor`.
-
-The preprocessor transforms a contiuous input signal into a tiles binary features vector.
-Each dimension of the input signal is individually coded with 4 tiling.
-Each coded dimension is then masked by a mask signal.
-
-This processor is used to encode the sectors of the polar map where each dimension contains the distance of the closest obstacle in each sector, all masked by the empty sector signal.
-
-E.g.
-
-Let the input signal be made up of 2 dimensions with values between 0 to 4.
-
-We want the input signal to be coded by 4 tiles.
-
-Each dimension then is coded by 4 * 4 = 16 features. The output signal therefore will be made up of 32 features.
-
-The receptive fields of each dimension are
-
-| Tiling | Tile | Receptive field |
-|:------:|:----:|:---------------:|
-|    0   |   0  |      0 - 1      |
-|    0   |   1  |      1 - 2      |
-|    0   |   2  |      2 - 3      |
-|    0   |   3  |      3 - 4      |
-|    1   |   0  |   0.25 - 1.25   |
-|    1   |   1  |   1.25 - 2.25   |
-|    1   |   2  |   2.25 - 3.25   |
-|    1   |   3  |   3.25 - 4      |
-|    2   |   0  |    0.5 - 1.5    |
-|    2   |   1  |    1.5 - 2.5    |
-|    2   |   2  |    2.5 - 3.5    |
-|    2   |   3  |    3.5 - 4      |
-|    3   |   0  |   0.75 - 1.75   |
-|    3   |   1  |   1.75 - 2.75   |
-|    3   |   2  |   2.75 - 3.75   |
-|    3   |   3  |   3.75 - 4      |
 ## Neural network
 
 The main heart of the agent is the neural network that processes the input signals to produce the output signals of the actor/critic TD learning method.
@@ -296,4 +238,4 @@ The actor has the task of generating the actions randomly with a probability of 
 Finally we have the trainer who, with the reward signals, the critic's predictions, the action policy, the action chosen by the actor, calculates the error used to train the neural network.
 
 ---
-_Release 0.14.0_
+_Release 0.16.0_
