@@ -168,64 +168,62 @@ Wheelly is actually using the following architecture
 ```mermaid
 graph TB
 L0["canMoveFeatures\nInput(6)"]
-L1["distanceFeatures\nInput(864)"]
-L2["emptySectors\nInput(24)"]
-L3["knownSectors\nInput(24)"]
-L4["layer0[0]\nConcat"]
-L5["layer0[1]\nDense(128)\ndropOut=0,800"]
-L6["layer0\nRelu"]
-L7["hidden0[0]\nDense(128)\ndropOut=0,500"]
-L8["hidden0[1]\nRelu"]
-L9["hidden0\nDense(128)\ndropOut=0,500"]
-L10["resnet0[0]\nSum"]
-L11["resnet0\nRelu"]
-L12["hidden1[0]\nDense(128)\ndropOut=0,500"]
-L13["hidden1[1]\nRelu"]
-L14["hidden1\nDense(128)\ndropOut=0,500"]
-L15["resnet1[0]\nSum"]
-L16["resnet1\nRelu"]
-L17["direction[0]\nDense(24)"]
-L18["direction[1]\nTanh"]
-L19["sensorAction[0]\nDense(7)"]
-L20["sensorAction[1]\nTanh"]
-L21["sensorAction\nSoftmax(0,434)"]
-L22["critic[0]\nDense(1)"]
-L23["speed[0]\nDense(10)"]
-L24["speed[1]\nTanh"]
-L25["speed\nSoftmax(0,434)"]
-L26["critic[1]\nTanh"]
-L27["critic\nLin(0,000, 3,000)"]
-L28["direction\nSoftmax(0,434)"]
-L17 --> L18
-L20 --> L21
-L16 --> L22
-L6 --> L7
-L6 --> L10
-L9 --> L10
-L12 --> L13
-L24 --> L25
-L0 --> L4
-L3 --> L4
-L2 --> L4
-L1 --> L4
-L26 --> L27
-L16 --> L23
-L19 --> L20
-L18 --> L28
+L1["distanceFeatures\nInput(840)"]
+L2["sectorStateFeatures\nInput(96)"]
+L3["layer0[0]\nConcat"]
+L4["layer0[1]\nDense(128)\ndropOut=0,800"]
+L5["layer0\nRelu"]
+L6["hidden0[0]\nDense(128)\ndropOut=0,500"]
+L7["hidden0[1]\nRelu"]
+L8["hidden0\nDense(128)\ndropOut=0,500"]
+L9["resnet0[0]\nSum"]
+L10["resnet0\nRelu"]
+L11["hidden1[0]\nDense(128)\ndropOut=0,500"]
+L12["hidden1[1]\nRelu"]
+L13["hidden1\nDense(128)\ndropOut=0,500"]
+L14["resnet1[0]\nSum"]
+L15["resnet1\nRelu"]
+L16["direction[0]\nDense(24)"]
+L17["direction[1]\nTanh"]
+L18["sensorAction[0]\nDense(7)"]
+L19["sensorAction[1]\nTanh"]
+L20["sensorAction\nSoftmax(0,434)"]
+L21["critic[0]\nDense(1)"]
+L22["speed[0]\nDense(10)"]
+L23["speed[1]\nTanh"]
+L24["speed\nSoftmax(0,434)"]
+L25["critic[1]\nTanh"]
+L26["critic\nLin(0,000, 3,000)"]
+L27["direction\nSoftmax(0,434)"]
 L16 --> L17
-L22 --> L26
-L13 --> L14
-L8 --> L9
+L19 --> L20
+L15 --> L21
 L5 --> L6
-L11 --> L15
-L14 --> L15
+L5 --> L9
+L8 --> L9
 L11 --> L12
+L23 --> L24
+L0 --> L3
+L2 --> L3
+L1 --> L3
+L25 --> L26
+L15 --> L22
+L18 --> L19
+L17 --> L27
+L15 --> L16
+L21 --> L25
+L12 --> L13
 L7 --> L8
 L4 --> L5
-L15 --> L16
+L10 --> L14
+L13 --> L14
 L10 --> L11
-L16 --> L19
-L23 --> L24
+L6 --> L7
+L3 --> L4
+L14 --> L15
+L9 --> L10
+L15 --> L18
+L22 --> L23
 ```
 
 
