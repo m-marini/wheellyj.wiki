@@ -23,3 +23,7 @@ It performs the inference steps to execute the commands needed by the robot.
 The process is completed together with the result of the inference.
 No other inference process is launched until the current one is completed.
 
+
+---
+_Release 0.17.0_
+
