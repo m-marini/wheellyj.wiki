@@ -6,4 +6,8 @@ The process is completed when the controller closes or if there is a communicati
 
 ## RobotController.scheduleInference
 
-The process starts at avery inference interval 
+The process starts at predefined inference intervals.
+It performs the inference steps to execute the commands needed by the robot.
+The process is completed together with the result of the inference.
+No other inference process is launched until the current one is completed.
+
