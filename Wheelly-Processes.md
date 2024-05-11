@@ -1,6 +1,12 @@
+## RobotController.runControlProcess
+
+The process begins when the controller starts.
+it activates the state of the controller by maintaining the connection with the robot and managing the commands to be sent to the robot.
+The process is completed when the controller is shutdown.
+
 ## RobotController.runStatusThread
 
-The process starts after configuring the robot.
+The process begins after configuring the robot.
 It marks the robot's time based on the simulation speed.
 The process is completed when the controller closes or if there is a communication error with the robot
 
