@@ -1,18 +1,27 @@
 ## TDAgent
 
-The TDAgent generates the following kpis
+The TDAgent generates the following kpis at each step
 
-| Key             | Values                            |
-|-----------------|-----------------------------------|
-| s0.*            | the network signals at t0         |
+| Key             | Values                         |
+|-----------------|--------------------------------|
+| s0.*            | the network signals            |
+| actions.*       | the actions                    |
+| reward          | the reward                     |
+| layers0.*       | the prediction layer values t0 |
+
+At each training mini-batch step
+
+| Key              | Values                    |
+|------------------|---------------------------|
+| delta            | the delta value (error)   |
+| avgReward        | the average reward        |
+| trainingLayers.* | the training layer values |
+
+Missing
+
 | s1.*            | the network signals at t1         |
-| actions.*       | the actions at t0                 |
-| reward          | the reward at t0                  |
 | terminal        | 1 if s0 is terminal state         |
-| avgReward       | the average reward at t0          |
 | avgReward1      | the average reward at t1          |
-| delta           | the delta value (error) at t0     |
-| layers0.*       | the network layer values at t0    |
 | layers1.*       | the network layer values at t1    |
 | trainedLayers.* | the network layer values at t1    |
 | grads0.*        | the network layer gradients at t0 |
@@ -35,4 +44,4 @@ The batch trainer generates the following kpis
 
 
 ---
-_Release 0.15.0_
+_Release 0.17.0_
