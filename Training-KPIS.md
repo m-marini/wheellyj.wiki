@@ -19,6 +19,8 @@ At each training mini-batch step
 
 Missing
 
+| Key              | Values                    |
+|------------------|---------------------------|
 | s1.*            | the network signals at t1         |
 | terminal        | 1 if s0 is terminal state         |
 | avgReward1      | the average reward at t1          |
