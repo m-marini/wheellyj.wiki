@@ -15,3 +15,7 @@ We therefore have that the state of the robot can express the following cases:
 - **valid camera event**: room event following but not beyond the correlation interval to the proximity event.
 - **invalid camera event**: camera event beyond the correlation range so distance information is missing
 
+---
+_Release 0.18.0_
+
+
