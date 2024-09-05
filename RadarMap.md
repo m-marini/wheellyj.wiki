@@ -4,6 +4,16 @@ It is a grid of square elements, each of which is marked with the instant of the
 the difference between the number of echo signals detected and the number of echo signals not detected
 and the instant of last contact detected.
 
+quando si presenta un rilievo di eco per ogni elemento della griglia vengono calcolati il punto più vicino e più lontano dalla posizione del sensore nel campo ricettivo del sensore stesso (direzine e distanza) poi l'elemento viene aggiornato come segue:
+
+se esiste il punto più vicino ed è prima della distanza massima ed il segnale è un eco
+allora viene aggiunto un segnale di eco all'elemento della mappa
+
+se esiste il punto più vicino ed è prima della distanza massima ed il segnale non è un eco e il segnale è dopo il punto più vicino
+allora viene aggiunto un segnale di eco all'elemento della mappa
+
+altrimenti non viene aggornato nulla
+
 ## Camera event
 
 Each camera event must be related to proximity events.
