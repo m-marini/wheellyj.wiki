@@ -49,19 +49,24 @@ Large values ​​indicate a tendency to more more frequently at predetermined 
 
 ### Dir pred
 
-Ratio between the maximum and average probability of moving in a certain direction.
-The value indicates how much the probability of choosing the more probable action compared to the others.
-Values ​​tending towards 1 indicate that the probabilities of choice are all the same with random behavior.
-Higher values ​​indicate a prevalence of actions over others with a more deterministic behavior.
-
+Predictability of moving in a certain direction, it is the ratio between the maximum and average probability.
+The value indicates how much the probability of choosing the most probable action compared to the others.
+Values ​​tending towards 1 indicate that the probabilities of choice are all the same generating random behavior.
+Higher values ​​indicate a prevalence of actions over others generating more deterministic behavior.
 
 ### Sens pred
 
-Ratio between the maximum and average probability of rotating the sensor to a certain direction.
+Predictability of rotating the sensor in a certain direction, it is the ratio between the maximum and average probability.
+The value indicates how much the probability of choosing the most probable action compared to the others.
+Values ​​tending towards 1 indicate that the probabilities of choice are all the same generating random behavior.
+Higher values ​​indicate a prevalence of actions over others generating more deterministic behavior.
 
 ### Speed pred
 
-Ratio between the maximum and average probability of moving at a certain speed.
+Predictability of moving at a certain speed, it is the ratio between the maximum and average probability.
+The value indicates how much the probability of choosing the most probable action compared to the others.
+Values ​​tending towards 1 indicate that the probabilities of choice are all the same generating random behavior.
+Higher values ​​indicate a prevalence of actions over others generating more deterministic behavior.
 
 ### Delta Dir (%)
 
