@@ -2,7 +2,7 @@ The TD environment manages the interaction between the robot controller and the 
 
 In particular it transforms the signals of the robot controller into signals for the TD agent and the actions of the TDAgent into actions for the robot controller.
 
-Different environments are implemented that map the signals in different ways.
+The environment also generates the reward based on the objective you set.
 
 ## PolarRobotEnv
 
@@ -31,7 +31,7 @@ The flag of move ability as single integer (0, 5) value
 |     4 | Cannot move anywhere without front contact |
 |     5 | Can move backward without front contact |
 
-### Sector states
+### sectorStates
 
 The sector flag as `n` integer values one for each sector of the polar map
 
@@ -42,10 +42,11 @@ The sector flag as `n` integer values one for each sector of the polar map
 |     2 | Hindered: scans with echo signal but no QR code recognized by camera |
 |     3 | Labeled: scans with echo signal and QR code recognized by camera |
 
-### Distance
+### sectorDistances
 
 The distance in meters of the hindered or labeled sectors known as `n` float values ​​from 0 to maximum distance of radar echo
 One for each sector of the polar map
+
 
 ---
 _Release 0.18.0_
