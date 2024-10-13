@@ -31,15 +31,21 @@ The flag of move ability as single integer (0, 5) value
 |     4 | Cannot move anywhere without front contact |
 |     5 | Can move backward without front contact |
 
-### knownSectors
+### Sector states
 
-The known sector flag as `n` integer values (0, 1)
-One for each sector of the polar map
+The sector flag as `n` integer values one for each sector of the polar map
 
-### sectorDistance
+| Value | Descr |
+|------:|-------|
+|     0 | Unknown: no scans for that sector |
+|     1 | Empty: scans without any signal |
+|     2 | Hindered: scans with echo signal but no QR code recognized by camera |
+|     3 | Labeled: scans with echo signal and QR code recognized by camera |
 
-The distance in meters of the sectors known as `n` float values ​​from 0 to maximum distance of radar echo
+### Distance
+
+The distance in meters of the hindered or labeled sectors known as `n` float values ​​from 0 to maximum distance of radar echo
 One for each sector of the polar map
 
 ---
-_Release 0.16.1_
+_Release 0.18.0_
