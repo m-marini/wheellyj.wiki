@@ -42,3 +42,6 @@ Parameters:
 - `distance2`:  maximum distance for 1 reward
 - `distance3`:  maximum distance for 0 reward
 - `sensorRange`: the range of valid frontal direction of proximity sensor  (DEG)
+
+---
+_Release 0.17.1_
