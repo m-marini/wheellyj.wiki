@@ -167,65 +167,103 @@ Wheelly is actually using the following architecture
 
 ```mermaid
 graph TB
-L0["canMoveFeatures\nInput(6)"]
-L1["distanceFeatures\nInput(840)"]
-L2["sectorStateFeatures\nInput(96)"]
-L3["layer0[0]\nConcat"]
-L4["layer0[1]\nDense(128)\ndropOut=0,800"]
-L5["layer0\nRelu"]
-L6["hidden0[0]\nDense(128)\ndropOut=0,500"]
-L7["hidden0[1]\nRelu"]
-L8["hidden0\nDense(128)\ndropOut=0,500"]
-L9["resnet0[0]\nSum"]
-L10["resnet0\nRelu"]
-L11["hidden1[0]\nDense(128)\ndropOut=0,500"]
-L12["hidden1[1]\nRelu"]
-L13["hidden1\nDense(128)\ndropOut=0,500"]
-L14["resnet1[0]\nSum"]
-L15["resnet1\nRelu"]
-L16["direction[0]\nDense(24)"]
-L17["direction[1]\nTanh"]
-L18["sensorAction[0]\nDense(7)"]
-L19["sensorAction[1]\nTanh"]
-L20["sensorAction\nSoftmax(0,434)"]
-L21["critic[0]\nDense(1)"]
-L22["speed[0]\nDense(10)"]
-L23["speed[1]\nTanh"]
-L24["speed\nSoftmax(0,434)"]
-L25["critic[1]\nTanh"]
-L26["critic\nLin(0,000, 3,000)"]
-L27["direction\nSoftmax(0,434)"]
-L16 --> L17
-L19 --> L20
-L15 --> L21
-L5 --> L6
-L5 --> L9
-L8 --> L9
-L11 --> L12
+L0["`canMoveFeatures
+Input(6)`"]
+L1["`hinderedDistanceFeatures
+Input(552)`"]
+L2["`labeledDistanceFeatures
+Input(552)`"]
+L3["`stateFeatures
+Input(96)`"]
+L4["`layer0[0]
+Concat`"]
+L5["`layer0[1]
+Dense(144)
+dropOut=0,800`"]
+L6["`layer0
+Relu`"]
+L7["`hidden0[0]
+Dense(144)
+dropOut=0,500`"]
+L8["`hidden0[1]
+Relu`"]
+L9["`hidden0
+Dense(144)
+dropOut=0,500`"]
+L10["`resnet0[0]
+Sum`"]
+L11["`resnet0
+Relu`"]
+L12["`hidden1[0]
+Dense(144)
+dropOut=0,500`"]
+L13["`hidden1[1]
+Relu`"]
+L14["`hidden1
+Dense(144)
+dropOut=0,500`"]
+L15["`resnet1[0]
+Sum`"]
+L16["`resnet1
+Relu`"]
+L17["`hidden2[0]
+Dense(144)
+dropOut=0,500`"]
+L18["`hidden2[1]
+Relu`"]
+L19["`hidden2
+Dense(144)
+dropOut=0,500`"]
+L20["`resnet2[0]
+Sum`"]
+L21["`resnet2
+Relu`"]
+L22["`sensorAction[0]
+Dense(7)`"]
+L23["`sensorAction[1]
+Tanh`"]
+L24["`sensorAction
+Softmax(0,434)`"]
+L25["`move[0]
+Dense(40)`"]
+L26["`critic
+Dense(1)`"]
+L27["`move[1]
+Tanh`"]
+L28["`move
+Softmax(0,290)`"]
 L23 --> L24
-L0 --> L3
-L2 --> L3
-L1 --> L3
-L25 --> L26
-L15 --> L22
-L18 --> L19
-L17 --> L27
-L15 --> L16
-L21 --> L25
-L12 --> L13
-L7 --> L8
-L4 --> L5
-L10 --> L14
-L13 --> L14
-L10 --> L11
 L6 --> L7
-L3 --> L4
-L14 --> L15
+L21 --> L25
+L6 --> L10
 L9 --> L10
-L15 --> L18
+L12 --> L13
+L16 --> L17
+L16 --> L20
+L19 --> L20
+L0 --> L4
+L3 --> L4
+L1 --> L4
+L2 --> L4
+L21 --> L26
+L17 --> L18
 L22 --> L23
+L13 --> L14
+L27 --> L28
+L8 --> L9
+L5 --> L6
+L11 --> L15
+L14 --> L15
+L25 --> L27
+L11 --> L12
+L7 --> L8
+L18 --> L19
+L4 --> L5
+L20 --> L21
+L15 --> L16
+L10 --> L11
+L21 --> L22
 ```
-
 
 ### Actor
 
@@ -236,4 +274,4 @@ The actor has the task of generating the actions randomly with a probability of 
 Finally we have the trainer who, with the reward signals, the critic's predictions, the action policy, the action chosen by the actor, calculates the error used to train the neural network.
 
 ---
-_Release 0.16.0_
+_Release 0.19.0_
