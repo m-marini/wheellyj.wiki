@@ -47,6 +47,56 @@ The sector flag as `n` integer values one for each sector of the polar map
 The distance in meters of the hindered or labeled sectors known as `n` float values ​​from 0 to maximum distance of radar echo
 One for each sector of the polar map
 
+### move action
+
+The motion action code encodes the movement of the robot, encodes two basic actions: speed and direction change.
+In total there are # speeds x # of directions.
+
+E.g.
+5 speed x 8 directions (45 DEG step)
+
+| Code | Speed | Direction |
+|------|-------|-----------|
+|   0  |       |           |
+|   1  |       |           |
+|   2  |       |           |
+|   3  |       |           |
+|   4  |       |           |
+|   5  |       |           |
+|   6  |       |           |
+|   7  |       |           |
+|   8  |       |           |
+|   9  |       |           |
+|  10  |       |           |
+|  11  |       |           |
+|  12  |       |           |
+|  13  |       |           |
+|  14  |       |           |
+|  15  |       |           |
+|  16  |       |           |
+|  17  |       |           |
+|  18  |       |           |
+|  19  |       |           |
+|  20  |       |           |
+|  21  |       |           |
+|  22  |       |           |
+|  23  |       |           |
+|  24  |       |           |
+|  25  |       |           |
+|  26  |       |           |
+|  27  |       |           |
+|  28  |       |           |
+|  29  |       |           |
+|  30  |       |           |
+|  31  |       |           |
+|  32  |       |           |
+|  33  |       |           |
+|  34  |       |           |
+|  35  |       |           |
+|  36  |       |           |
+|  37  |       |           |
+|  38  |       |           |
+|  39  |       |           |
 
 ---
-_Release 0.18.0_
+_Release 0.19.0_
