@@ -7,7 +7,7 @@ The final reward is determined by the first objective that generates a non-zero 
 
 ### ActionSet
 
-The objective rewards with 1 value when the robot performs certain actions.
+The objective rewards a positive value (1) when the robot performs certain actions.
 It can be defined as the movement action index or the rotation action index of the sensor or a combination of the two actions.
 
 Parameters:
@@ -25,7 +25,7 @@ sensor: 0
 
 ### AvoidContact
 
-The objective rewards with -1 value when the robot comes into contacts with obstacles
+The objective rewards a negative value (-1) when the robot comes into contacts with obstacles.
 
 E.g.
 
@@ -72,13 +72,34 @@ reward: -1
 
 ### Explore
 
-The explore objective returns a negative reward (-1) if the robot comes into contact with obstacles
-otherwise returns a positive reward (0 ... 1) the higher the number of known cells of the radar view
-and whether it is moving forward and whether the position of the proximity sensor is frontal in a given angle range.
+The Explore objective returns a positive reward (1) if the number of known sectors in the radar view is increased.
+
+E.g.
+
+```yaml
+$schema: https://mmarini.org/wheelly/objective-explore-schema-0.2
+class: org.mmarini.wheelly.objectives.Explore
+```
+
+### Label
+
+The label objective returns positive (1) reward if the robot is stopped with a labeled target in front of sensor at a distance in the target range.
 
 Parameters:
 
-- `sensorRange`: the range of valid frontal direction of proximity sensor  (DEG)
+- `minDistance`: minimum distance of obstacle (m)
+- `maxDistance`: maximum distance of obstacle (m)
+- `velocityThreshold`:the  maximum velocity of robot (pps)
+
+E.g.
+
+```yaml
+$schema: https://mmarini.org/wheelly/objective-label-schema-0.1
+class: org.mmarini.wheelly.objectives.Label
+minDistance: 0.5
+maxDistance: 1
+velocityThreshold: 5
+```
 
 ### No Move
 
