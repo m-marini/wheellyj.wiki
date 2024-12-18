@@ -103,25 +103,47 @@ velocityThreshold: 5
 
 ### No Move
 
-The no move objective rewards the behaviour that keeps the robot stationary
+The no move objective rewards the behaviour that keeps the robot quite stationary
 
-Returns a negative reward (-1) if the robot comes into contact with obstacles or returns a positive reward (1)
-if the robot do not move with sensor pointed in front otherwise returnd 0.
+Returns a positive reward (1) if the robot speed is less than threshold speed with sensor pointed in front.
+
+Parameters:
+
+- `velocityThreshold`:the  maximum velocity of robot (pps)
+
+E.g.
+
+```yaml
+$schema: https://mmarini.org/wheelly/objective-nomove-schema-0.1
+class: org.mmarini.wheelly.objectives.NoMove
+velocityThreshold: 5
+```
 
 ### Stuck
 
 The stuck objective rewards the behaviour that keeps the robot stationary at a given distance of a frontal obstacle.
 
-Returns a negative reward (-1) if the robot comes into contact with obstacles or if it has no obstacle in front
-otherwise returns a fuzzy reward dependent on the distance from the front obstacle.
+Returns a fuzzy reward dependent on the distance from the front obstacle.
 
 Parameters:
 
-- `distance0`: minimum distance for 0 reward
-- `distance1`: minimum distance for 1 reward
-- `distance2`:  maximum distance for 1 reward
-- `distance3`:  maximum distance for 0 reward
+- `distance0`: minimum distance for 0 reward (m)
+- `distance1`: minimum distance for 1 reward (m)
+- `distance2`:  maximum distance for 1 reward (m)
+- `distance3`:  maximum distance for 0 reward (m)
 - `sensorRange`: the range of valid frontal direction of proximity sensor  (DEG)
+
+E.g.
+
+```yaml
+$schema: https://mmarini.org/wheelly/objective-stuck-schema-0.1
+class: org.mmarini.wheelly.objectives.Stuck
+distance0: 0.2
+distance1: 0.5
+distance2: 1
+distance3: 1.5
+sensorRange: 15
+```
 
 ---
 _Release 0.19.1_
