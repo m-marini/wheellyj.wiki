@@ -83,13 +83,16 @@ class: org.mmarini.wheelly.objectives.Explore
 
 ### Label
 
-The label objective returns positive (1) reward if the robot is stopped with a labeled target in front of sensor at a distance in the target range.
+The label objective returns positive (1) reward if the robot is stopped with the nearest labeled target in front at a distance in the target range and the sensor directed to the front.
 
 Parameters:
 
 - `minDistance`: minimum distance of obstacle (m)
 - `maxDistance`: maximum distance of obstacle (m)
-- `velocityThreshold`:the  maximum velocity of robot (pps)
+- `velocityThreshold`: the maximum velocity of wheels (pps) default = 0.01
+- `directionRange`: The range of valid robot orientation related to the goal (DEG) default = 180
+- `sensorRange`: The range of valid sensor direction (DEG) default = 0
+- `reward`: the reward in case of matched objective default = 1
 
 E.g.
 
@@ -99,6 +102,9 @@ class: org.mmarini.wheelly.objectives.Label
 minDistance: 0.5
 maxDistance: 1
 velocityThreshold: 5
+directionRange: 15
+sensorRange: 0
+reward: 1
 ```
 
 ### No Move
@@ -146,4 +152,4 @@ sensorRange: 15
 ```
 
 ---
-_Release 0.19.1_
+_Release 0.20.1_
