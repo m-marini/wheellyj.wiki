@@ -129,7 +129,7 @@ Parameters:
 
 - `velocityThreshold`:the  maximum velocity of robot (pps)
 - `reward`: the returned reward default = 1
-
+- `sensorRange`: The range of valid sensor direction (DEG) default = 0
 
 E.g.
 
