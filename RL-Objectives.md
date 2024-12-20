@@ -7,13 +7,14 @@ The final reward is determined by the first objective that generates a non-zero 
 
 ### ActionSet
 
-The objective rewards a positive value (1) when the robot performs certain actions.
+The objective rewards the value when the robot performs certain actions.
 It can be defined as the movement action index or the rotation action index of the sensor or a combination of the two actions.
 
 Parameters:
 
 - `move`: the move action index
 - `sensor`: the sensoraction index
+- `reward`: the returned reward default = 1
 
 ```yaml
 # Rewars for move action = 0 and sensor action = 0
@@ -25,7 +26,11 @@ sensor: 0
 
 ### AvoidContact
 
-The objective rewards a negative value (-1) when the robot comes into contacts with obstacles.
+The objective rewards the value when the robot comes into contacts with obstacles.
+
+Parameters:
+
+- `reward`: the returned reward default = -1
 
 E.g.
 
@@ -72,7 +77,11 @@ reward: -1
 
 ### Explore
 
-The Explore objective returns a positive reward (1) if the number of known sectors in the radar view is increased.
+The Explore objective returns the reward if the number of known sectors in the radar view is increased.
+
+Parameters:
+
+- `reward`: the returned reward default = 1
 
 E.g.
 
@@ -83,7 +92,10 @@ class: org.mmarini.wheelly.objectives.Explore
 
 ### Label
 
-The label objective returns positive (1) reward if the robot is stopped with the nearest labeled target in front at a distance in the target range and the sensor directed to the front.
+The label objective returns the reward if the robot is stopped within wheels speed range
+with the nearest labeled target in front within a orientation range
+at a distance within a distance range
+and the sensor directed to the front within a direction range.
 
 Parameters:
 
@@ -111,11 +123,13 @@ reward: 1
 
 The no move objective rewards the behaviour that keeps the robot quite stationary
 
-Returns a positive reward (1) if the robot speed is less than threshold speed with sensor pointed in front.
+Returns the reward if the robot speed is less than threshold speed with sensor pointed in front.
 
 Parameters:
 
 - `velocityThreshold`:the  maximum velocity of robot (pps)
+- `reward`: the returned reward default = 1
+
 
 E.g.
 
