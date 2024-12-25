@@ -93,7 +93,7 @@ class: org.mmarini.wheelly.objectives.Explore
 ### Label
 
 The label objective returns the reward if the robot is stopped within wheels speed range
-with the nearest labeled target in front within a orientation range
+with the a labeled target in front within a orientation range
 at a distance within a distance range
 and the sensor directed to the front within a direction range.
 
