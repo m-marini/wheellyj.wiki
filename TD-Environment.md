@@ -8,6 +8,8 @@ The environment also generates the reward based on the objective you set.
 
 The polar environment are implemented by `org.mmarini.wheelly.envs.PolarRobotEnv` class.
 
+## Signals
+
 The signals generated are:
 
 ### sensor
@@ -46,6 +48,24 @@ The sector flag as `n` integer values one for each sector of the polar map
 
 The distance in meters of the hindered or labeled sectors known as `n` float values ​​from 0 to maximum distance of radar echo
 One for each sector of the polar map
+
+### robotMapDir
+
+The direction of robot relative to the frontal radar view in DEG from -45 to 45
+
+### cellStates
+
+The cells flag as `n` integer values one for each radar cell of the frontal robot view.
+
+| Value | Descr |
+|------:|-------|
+|     0 | Unknown: no scans for that cell |
+|     1 | Contact: contact cell           |
+|     2 | Labeled: scans with echo signal and QR code recognized by camera |
+|     3 | Hindered: scans with echo signal but no QR code recognized by camera |
+|     4 | Empty: scans without any signal |
+
+## Action
 
 ### move action
 
@@ -98,6 +118,5 @@ E.g.
 |   38 |             135 |          30 |
 |   39 |             135 |          60 |
 
-
 ---
-_Release 0.19.0_
+_Release 0.21.0_
