@@ -24,14 +24,14 @@ The distance of echo signal as single float value of meters from 0 to 10 m
 
 The flag of move ability as single integer (0, 5) value 
 
-| Value | Descr |
-|------:|-------|
-|     0 | Cannot move anywhere with front contact |
-|     1 | Can move backward with front contact |
-|     2 | Can move forward with front contact |
-|     3 | Can move anywhere |
-|     4 | Cannot move anywhere without front contact |
-|     5 | Can move backward without front contact |
+| Value | Description                    |
+|------:|--------------------------------|
+|   0   | Blocked with front contact     |
+|   1   | Front obstacle with contact    |
+|   2   | Rear contact                   |
+|   3   | No contact                     |
+|   4   | Blocked without front contact  |
+|   5   | Front obstacle without contact |
 
 ### sectorStates
 
