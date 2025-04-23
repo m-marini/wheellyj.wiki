@@ -1,0 +1,24 @@
+```mermaid
+sequenceDiagram
+  participant Robot
+  participant RobotController
+  participant WorldModeller
+  participant Environment
+  participant InferenceMediator
+  participant Agent
+  participant TDNetwork
+
+  WorldModeller->>Environment: onInference(WorldModel)
+  Environment->>Environment: compute state
+  Environment->>InferenceMediator: act(State)
+  InferenceMediator->>Agent: act(State)
+  Agent->>Agent: compute input signals
+  Agent->>TDNetwork: forward(signals)
+  TDNetwork-->>Agent: output policy
+  Agent->>Agent: choose actions and compute action signals
+  Agent-->>InferenceMediator: action signals
+  InferenceMediator-->>Environment: action signals
+  Environment->>Environment: compute robot command and execution results
+  Environment->>InferenceMediator: observe(ExecutionResult)
+  Environment-->>WorldModeller: robot commands
+```
