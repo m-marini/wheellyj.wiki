@@ -57,6 +57,7 @@ sequenceDiagram
     end
   end
   deactivate Agent
-
-
 ```
+
+---
+_Release 0.23.0_
