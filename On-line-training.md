@@ -29,14 +29,20 @@ sequenceDiagram
 
   InferenceMediator->>+Agent: observe(ExecutionResult)
   Agent->>Agent: compute trajectory
-  Agent->>-InferenceMediator: trajectory
+  Agent-->>-InferenceMediator: trajectory
 
   opt ready to train
-  InferenceMediator-)+Agent: trainByTrajectory
+    InferenceMediator-)+Agent: trainByTrajectory
   end
   InferenceMediator-->>-Environment: return
 
   Environment-->>-WorldModeller: robot commands
 
+  loop for each epochs
+    loop for each mini batch
+      Agent->>+TDNetwork: train
+      TDNetwork-->>-Agent: TDNetwork
+    end
+  end
   deactivate Agent
 ```
