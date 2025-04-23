@@ -16,7 +16,7 @@ sequenceDiagram
   loop for each epoch
     loop for each mini batch
     Note right of BatchTrainer: prepare mini batch data by reading datasets
-      BatchTrainer->>+Agent: trainMiniBatch(...)
+      BatchTrainer->>+Agent: trainMiniBatch(states, actionMasks, rewards, actionProb0)
 
       Agent->>+TDNetwork: forward(state0)
       Note over Agent,TDNetwork: compute differential<br/>value function prediction 
