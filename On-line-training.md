@@ -1,12 +1,15 @@
 ```mermaid
 sequenceDiagram
-  participant Robot
   participant RobotController
   participant WorldModeller
   participant Environment
   participant InferenceMediator
   participant Agent
   participant TDNetwork
+
+  activate RobotController
+  RobotController->>+WorldModeller: onInference(RobotStatus)
+  WorldModeller->>WorldModeller: update model for inference
 
   WorldModeller->>+Environment: onInference(WorldModel)
   Environment->>Environment: compute state
@@ -38,6 +41,11 @@ sequenceDiagram
 
   Environment-->>-WorldModeller: robot commands
 
+  WorldModeller->>-RobotController: execute(commands)
+
+  deactivate RobotController
+
+  %% parallel training
   loop for each epochs
     loop for each mini batch
       Agent->>+TDNetwork: train
@@ -45,4 +53,6 @@ sequenceDiagram
     end
   end
   deactivate Agent
+
+
 ```
