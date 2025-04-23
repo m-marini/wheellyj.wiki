@@ -8,6 +8,10 @@ sequenceDiagram
   participant TDNetwork
 
   activate RobotController
+  RobotController->>+WorldModeller: onLatch(RobotStatus)
+  WorldModeller->>WorldModeller: update current model
+  deactivate WorldModeller
+
   RobotController->>+WorldModeller: onInference(RobotStatus)
   WorldModeller->>WorldModeller: update model for inference
 
