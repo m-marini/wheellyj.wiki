@@ -32,10 +32,6 @@ named arguments:
                          specify the network pass phrase
 ```
 
-## Initialize SPIFFS on ESP32
-
-To initialize the SPIFFS on ESP32 open Arduino IDE and select "Strumenti -> ESP32 Sketch Data Upload"
-
 ## Maven build
 
 To build the server run
