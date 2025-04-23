@@ -8,17 +8,35 @@ sequenceDiagram
   participant Agent
   participant TDNetwork
 
-  WorldModeller->>Environment: onInference(WorldModel)
+  WorldModeller->>+Environment: onInference(WorldModel)
   Environment->>Environment: compute state
-  Environment->>InferenceMediator: act(State)
-  InferenceMediator->>Agent: act(State)
+
+  Environment->>+InferenceMediator: act(State)
+
+  InferenceMediator->>+Agent: act(State)
   Agent->>Agent: compute input signals
-  Agent->>TDNetwork: forward(signals)
-  TDNetwork-->>Agent: output policy
+
+  Agent->>+TDNetwork: forward(signals)
+  TDNetwork-->>-Agent: output policy
+
   Agent->>Agent: choose actions and compute action signals
-  Agent-->>InferenceMediator: action signals
-  InferenceMediator-->>Environment: action signals
+  Agent-->>-InferenceMediator: action signals
+
+  InferenceMediator-->>-Environment: action signals
   Environment->>Environment: compute robot command and execution results
-  Environment->>InferenceMediator: observe(ExecutionResult)
-  Environment-->>WorldModeller: robot commands
+
+  Environment->>+InferenceMediator: observe(ExecutionResult)
+
+  InferenceMediator->>+Agent: observe(ExecutionResult)
+  Agent->>Agent: compute trajectory
+  Agent->>-InferenceMediator: trajectory
+
+  opt ready to train
+  InferenceMediator-)+Agent: trainByTrajectory
+  end
+  InferenceMediator-->>-Environment: return
+
+  Environment-->>-WorldModeller: robot commands
+
+  deactivate Agent
 ```
