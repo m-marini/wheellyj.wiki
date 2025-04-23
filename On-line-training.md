@@ -39,7 +39,7 @@ sequenceDiagram
   Agent-->>-InferenceMediator: trajectory
 
   opt ready to train
-    InferenceMediator-)+Agent: trainByTrajectory
+    InferenceMediator-)+Agent: trainByTrajectory(trajectory)
   end
   InferenceMediator-->>-Environment: return
 
@@ -50,12 +50,25 @@ sequenceDiagram
   deactivate RobotController
 
   %% parallel training
+  Note over Agent: prepare data from trajectory
+  Agent->>+Agent: trainBatch(states, actionMasks, rewards)
   loop for each epochs
+    Note over Agent: compute actionProb0
+
+    Agent->>+Agent: trainEpoch(states, actionMasks, rewards, actionProb0)
     loop for each mini batch
-      Agent->>+TDNetwork: train
+      Note over Agent: compute mini batch data
+
+      Agent->>+Agent: trainMiniBatch(states, actionMasks, rewards, pi0)
+      Agent->>+TDNetwork: train(...)
       TDNetwork-->>-Agent: TDNetwork
+
+      deactivate Agent
     end
+    deactivate Agent
+
   end
+  deactivate Agent
   deactivate Agent
 ```
 
