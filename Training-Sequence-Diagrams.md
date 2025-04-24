@@ -73,6 +73,51 @@ sequenceDiagram
   deactivate Agent
 ```
 
+## Signal Generation
+
+```mermaid
+sequenceDiagram
+  actor BatchTraining
+  participant SignalGenerator
+  participant WorldModeller
+  participant Environment
+  participant State
+  participant Agent
+
+  activate BatchTraining
+
+  BatchTraining->>+SignalGenerator: generate()
+  loop while not eof
+    SignalGenerator->>SignalGenerator:readData()
+    note over SignalGenerator: read model and command record
+
+    SignalGenerator->>+WorldModeller:updateForInference(model)
+    WorldModeller-->>-SignalGenerator: updated model
+
+    SignalGenerator->>+Environment:state(model)
+    Environment-->>-SignalGenerator:state
+
+    SignalGenerator->>+State:signals()
+    State-->>-SignalGenerator:signals
+
+    SignalGenerator->>+Agent: processSignals(signals)
+    Agent-->>-SignalGenerator:processed signals
+
+    SignalGenerator->>SignalGenerator:writeSignals(processedSignals)
+
+    SignalGenerator->>+Environment:actions(command)
+    Environment-->>-SignalGenerator:actions
+
+    SignalGenerator->>SignalGenerator:writeAction(actions)
+
+    SignalGenerator->>+Environment:rewards(state0, actions, state1)
+    Environment-->>-SignalGenerator:reward
+
+    SignalGenerator->>SignalGenerator:writeReward
+  end
+  SignalGenerator-->>-BatchTraining:return
+  deactivate BatchTraining
+```
 ## Batch Training
 
 ```mermaid
