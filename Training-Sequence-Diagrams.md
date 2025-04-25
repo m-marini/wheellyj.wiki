@@ -80,9 +80,9 @@ sequenceDiagram
   actor BatchTraining
   participant SignalGenerator
   participant WorldModeller
-  participant Environment
+  participant Environment as WorldEnvironment
   participant State
-  participant Agent
+  participant Agent as AbstractAgent
 
   activate BatchTraining
 
