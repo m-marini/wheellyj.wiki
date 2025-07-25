@@ -220,6 +220,8 @@ The robot moves backward and forward to keep the distance from the label.
 
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
 - `notFound` signal is generated whenever no label is found in the given distance range
+- `frontBlocked` signal is generated when robot has front obstacle contact.
+- `rearBlocked` signal is generated when robot has rear obstacle contact.
 - `blocked` signal is generated when robot cannot move anywhere.
 
 Parameter are:
@@ -235,6 +237,8 @@ The robot move at the given speed and gradualy decelerate to minimum speed of 10
 
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
 - `completed` signal is generated whenever the robot reach the target
+- `frontBlocked` signal is generated when robot has front obstacle contact.
+- `rearBlocked` signal is generated when robot has rear obstacle contact.
 - `blocked` signal is generated when robot cannot move anywhere.
 
 Parameter are:
@@ -255,6 +259,8 @@ The robot move at the maximum speed and gradualy decelerate to minimum speed of 
 
 - `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
 - `completed` signal is generated whenever the robot reach the target
+- `frontBlocked` signal is generated when robot has front obstacle contact.
+- `rearBlocked` signal is generated when robot has rear obstacle contact.
 - `blocked` signal is generated when robot cannot move anywhere.
 
 Parameter are:
