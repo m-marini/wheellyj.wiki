@@ -41,30 +41,34 @@ The onTransition command for each transition can be specified as well.
 An example of state machine flow is:
 
 ```yaml
-
+---
+######################################
+# Idle agent
+######################################
+$schema: https://mmarini.org/wheelly/agent-state-machine-schema-0.4
+class: org.mmarini.wheelly.engines.StateMachineAgent
 flow:
-  entry: start
+  entry: idle
   states:
-    start:
+    idle:
+      $id: https://mmarini.org/wheelly/state-halt-schema-0.1
       class: org.mmarini.wheelly.engines.HaltState
-      timeout: 2000
-    exploring:
-      class: org.mmarini.wheelly.engines.ExploringState
-      stopDistance: 0.5
-      turnDirectionRange: 30
-    avoiding:
+      scanInterval: 1000
+      minSensorDir: -90
+      maxSensorDir: 90
+      sensorDirNumber: 9
+      transitions:
+        frontBlocked:
+          to: avoid
+        rearBlocked:
+          to: avoid
+    avoid:
+      $id: https://mmarini.org/wheelly/state-avoid-schema-0.1
       class: org.mmarini.wheelly.engines.AvoidingState
-  transitions:
-    - from: start
-      to: exploring
-      trigger: timeout
-    - from: exploring
-      to: avoiding
-      trigger: blocked
-    - from: avoiding
-      to: exploring
-      trigger: completed
-
+      safeDistance: 0.1
+      transitions:
+        completed:
+          to: idle
 ```
 
 ## State specification
