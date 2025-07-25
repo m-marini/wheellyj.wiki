@@ -146,12 +146,26 @@ Variable:
 
 - `path`:  the list of point to the goal
 
+Usually the `completed` exit transit to a `MovePathState` copy the resulting path to the target state:
+
+```yaml
+      transitions:
+        completed:
+          to: {moveState}
+          onTransition:
+            - {moveState}.path
+            - {findState}.path
+            - get
+            - put
+```
+
 ### FindUnknownState
 
 The find unknown sector path state `org.mmarini.wheelly.engines.FindUnknownState` selects the path to a unknown map sector.
 The A*-RRT (A star - rapidly random tree) algorithm is applied to find the path.
 
 The signals are:
+
 - `completed` signal is generated if the path has found.
 - `notFound` signal is generated if no path isfounded.
 
@@ -166,6 +180,19 @@ Parameter are:
 Variable:
 
 - `path`:  the list of point to the goal
+
+Usually the `completed` exit transit to a `MovePathState` copy the resulting path to the target state:
+
+```yaml
+      transitions:
+        completed:
+          to: {moveState}
+          onTransition:
+            - {moveState}.path
+            - {findState}.path
+            - get
+            - put
+```
 
 ### FindRefreshState
 
@@ -188,6 +215,19 @@ Parameter are:
 Variable:
 
 - `path`:  the list of point to the goal
+
+Usually the `completed` exit transit to a `MovePathState` copy the resulting path to the target state:
+
+```yaml
+      transitions:
+        completed:
+          to: {moveState}
+          onTransition:
+            - {moveState}.path
+            - {findState}.path
+            - get
+            - put
+```
 
 ### HaltState
 
