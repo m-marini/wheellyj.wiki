@@ -213,6 +213,41 @@ Variables are:
 - `<status-id>.scanTime` the last scanner time
 - `<status-id>.scanIndex` the next scan index [0 ... (sensorDirNumber - 1) * 2]
 
+### LabelStuckState
+
+The label stuck state `org.mmarini.wheelly.engines.LabelStuckState` keep the robot stuck to the given distance from the label location.
+The robot moves backward and forward to keep the distance from the label.
+
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `notFound` signal is generated whenever no label is found in the given distance range
+- `blocked` signal is generated when robot cannot move anywhere.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `distance`: the distance from label (m) default 0.8 m
+- `speed`: the maximum moving speed speed (pps) default 30 pps
+
+### MovePathState
+
+The move path state `org.mmarini.wheelly.engines.MovePathState` moves the robot to a path trajectory
+The robot move at the given speed and gradualy decelerate to minimum speed of 10 pps when reaches 0.4 m from the path points.
+
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated whenever the robot reach the target
+- `blocked` signal is generated when robot cannot move anywhere.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `approachDistance`: the distance from path point to change the point (m) default 0.5
+- `speed`: the maximum moving speed speed (pps) default 60 pps
+
+Variables are:
+
+- `<state-id>.target` the target location
+- `<state-id>.path` the list of locations of the path
+
 ### MoveToState
 
 The move to state `org.mmarini.wheelly.engines.MoveToState` moves the robot to a target location.
@@ -265,4 +300,4 @@ onInit:
 ```
 
 ---
-_Release 0.24.1_
+_Release 0.24.0
