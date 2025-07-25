@@ -28,7 +28,7 @@ named arguments:
   -d DUMP, --dump DUMP   specify dump signal file
 ```
 
-### State machine agent
+## State machine agent
 
 The robot executor used a state machine base agent.
 The configuration of state machine agent defines the the flow of process.
@@ -67,13 +67,127 @@ flow:
 
 ```
 
-### State specification
+## State specification
 
 Each state is defined by the java implementation class, the onInit, onEntry, onExit commands
 and specific parameters value for the state node behaviors.
 Each state has the variables:
 
 - `<status-id>.entryTime` the entry time
+
+### AvoidingState
+
+The avoiding state `org.mmarini.wheelly.engines.AvoidingState` moves the robot away from contact obstacle.
+
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated whenever the robot has no more obstacle contacts and at a safe distance from obstacles.
+- `blocked` signal is generated when robot cannot move anywhere.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `safeDistance`: the safe distance from obstacle (m)
+- `speed`: the escaping speed (pps)
+
+Variables are:
+
+- `<state-id>.frontContact` true if contact is frontal
+- `<state-id>.contactPoint` the robot location at contact
+- `<state-id>.contactDirection` the robot direction at contact point (DEG)
+- `<state-id>.safePoint` the safety point to move towards
+
+### ClearMapState
+
+The clear radar map state `org.mmarini.wheelly.engines.ClearMapState` clears the radar map.
+
+The signals are:
+- `completed` signal is generated if the point exists.
+
+No parameter required
+
+### ExploringPointState
+
+The select exploring point state `org.mmarini.wheelly.engines.ExploringPointState` selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
+
+The signals are:
+- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
+- `completed` signal is generated if the point exists.
+- `notFound` signal is generated if no points are founded.
+
+Parameter are:
+
+- `timeout` timeout interval (ms)
+- `maxDistance` the maximum distance of the point from the robot (m)
+- `safeDistance` the safe distance (m)
+
+Variable:
+
+- `target`:  the point of the unknown area to move towards
+
+### FindLabelState
+
+The find label path state `org.mmarini.wheelly.engines.FindLabelState` selects the path to a label location.
+The A*-RRT (A star - rapidly random tree) algorithm is applied to find the path.
+
+The signals are:
+- `completed` signal is generated if the path has found.
+- `notFound` signal is generated if no path isfounded.
+
+Parameter are:
+
+- `distance` the maximum distance of the goal location from the label location (m)
+- `growthDistance` the growth distance is the maximum distance of growth of tree (m) default 0.5 m
+- `seed` the seed of random number generator default 0
+- `maxIterations` the number of maximum iterations growing tree default maximum integer
+- `minGoals` the number of minimum goals to find default 1
+- `maxSearchTime` the maximum searching time (ms) default 1h
+
+Variable:
+
+- `path`:  the list of point to the goal
+
+### FindUnknownState
+
+The find unknown sector path state `org.mmarini.wheelly.engines.FindUnknownState` selects the path to a unknown map sector.
+The A*-RRT (A star - rapidly random tree) algorithm is applied to find the path.
+
+The signals are:
+- `completed` signal is generated if the path has found.
+- `notFound` signal is generated if no path isfounded.
+
+Parameter are:
+
+- `growthDistance` the growth distance is the maximum distance of growth of tree (m) default 0.5 m
+- `seed` the seed of random number generator default 0
+- `maxIterations` the number of maximum iterations growing tree default maximum integer
+- `minGoals` the number of minimum goals to find default 1
+- `maxSearchTime` the maximum searching time (ms) default 1h
+
+Variable:
+
+- `path`:  the list of point to the goal
+
+### FindRefreshState
+
+The find refresh sector path state `org.mmarini.wheelly.engines.FindUnknownState` selects the path to the latest empty sector.
+This is used to refresh the radar map status of least area.
+The A*-RRT (A star - rapidly random tree) algorithm is applied to find the path.
+
+The signals are:
+- `completed` signal is generated if the path has found.
+- `notFound` signal is generated if no path isfounded.
+
+Parameter are:
+
+- `growthDistance` the growth distance is the maximum distance of growth of tree (m) default 0.5 m
+- `seed` the seed of random number generator default 0
+- `maxIterations` the number of maximum iterations growing tree default maximum integer
+- `minGoals` the number of minimum goals to find default 1
+- `maxSearchTime` the maximum searching time (ms) default 1h
+
+Variable:
+
+- `path`:  the list of point to the goal
 
 ### HaltState
 
@@ -99,27 +213,6 @@ Variables are:
 - `<status-id>.scanTime` the last scanner time
 - `<status-id>.scanIndex` the next scan index [0 ... (sensorDirNumber - 1) * 2]
 
-### AvoidingState
-
-The avoiding state `org.mmarini.wheelly.engines.AvoidingState` moves the robot away from contact obstacle.
-
-- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
-- `completed` signal is generated whenever the robot has no more obstacle contacts and at a safe distance from obstacles.
-- `blocked` signal is generated when robot cannot move anywhere.
-
-Parameter are:
-
-- `timeout` timeout interval (ms)
-- `safeDistance`: the safe distance from obstacle (m)
-- `speed`: the escaping speed (pps)
-
-Variables are:
-
-- `<state-id>.frontContact` true if contact is frontal
-- `<state-id>.contactPoint` the robot location at contact
-- `<state-id>.contactDirection` the robot direction at contact point (DEG)
-- `<state-id>.safePoint` the safety point to move towards
-
 ### MoveToState
 
 The move to state `org.mmarini.wheelly.engines.MoveToState` moves the robot to a target location.
@@ -141,35 +234,7 @@ Variables are:
 
 - `<state-id>.target` the target location
 
-### ExploringPointState
-
-The select exploring point state `org.mmarini.wheelly.engines.ExploringPointState` selects the point of the free cell of the radar map furthest from the robot's position at a distance greater than the safety distance but less than the maximum distance that can be reached directly.
-
-The signals are:
-- `timeout` signal is generated whenever the timeout interval has elapsed from state entry instant.
-- `completed` signal is generated if the point exists.
-- `notFound` signal is generated if no points are founded.
-
-Parameter are:
-
-- `timeout` timeout interval (ms)
-- `maxDistance` the maximum distance of the point from the robot (m)
-- `safeDistance` the safe distance (m)
-
-Variable:
-
-- `target`:  the point of the unknown area to move towards
-
-### ClearMapState
-
-The clear radar map state `org.mmarini.wheelly.engines.ClearMapState` clears the radar map.
-
-The signals are:
-- `completed` signal is generated if the point exists.
-
-No parameter required
-
-### Command specification
+## Command specification
 
 Each command is specified by a sequence of operators.
 
@@ -200,4 +265,4 @@ onInit:
 ```
 
 ---
-_Release 0.12.1_
+_Release 0.24.1_
