@@ -16,8 +16,8 @@ It consists of
 - ESP32 Camera
 - ESP32 main controller board
 
-The ESP32 controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the LIDAR sensor, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate with remote server via wifi sending status and receiving commands.
-The ESP32 camera is connected via WiFi to the qrcode proxy application which scans the camera for recognition of QR code signals.
+The ESP32 controller is driving all the units to allow the robot to collect the sensor data, compute the position relative the initial state, drive the LIDAR sensor, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate via WiFi to a [MQTT](https://it.wikipedia.org/wiki/MQTT) server ([mosquito](https://mosquitto.org/)) sending status and receiving commands.
+Similarly, the ESP32 camera is connected via WiFi to the MQTT server.
 
 The code of ESP32 controller is at [Wheellino project](https://github.com/m-marini/wheellino).
 
