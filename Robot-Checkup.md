@@ -1,4 +1,4 @@
-The robot checkup server connects to the robot and displays the status of the sensors.
+The robot checkup connects to the robot and displays the status of the sensors.
 It is possible to perform checks on sensor scanning, on-site rotation, and forward and backward movement.
 
 The application can be used to tune the movement configuration parameters.
