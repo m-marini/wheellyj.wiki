@@ -28,7 +28,30 @@ named arguments:
   -v, --verbose          print verbose output (default: false)
 ```
 
-## Movement configuration parameters
+## Movement disorder
+
+### The robot rotates too fast
+
+This may be caused by excessive rotation speed, so it is necessary to reduce the maximum rotation speed.
+
+
+### The robot moves imprecisely, oscillating around the desired direction.
+
+This may be caused by incorrect control of the movement parameters.
+
+Check the motor power thresholds p0 and p1.
+
+Values ​​that are too high result in the inability to stop movement or sudden jerks at the start.
+
+Values ​​that are too low, on the other hand, result in the inability to initiate movement due to friction or in stopping movement prematurely.
+
+Check the ax ...
+
+Check the alpha ...
+
+Check the motor feedback parameters ...
+
+
 
 ---
 _Release 0.26.1_
