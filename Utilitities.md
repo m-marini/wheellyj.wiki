@@ -42,7 +42,7 @@ mvn assembly:assembly -DskipTests
 
 In `target` folder you will find an installation zip file
 
-## Monitoring Server
+## Monitoring Robot
 
 After installed the application run the command:
 
@@ -68,7 +68,7 @@ named arguments:
   -d DUMP, --dump DUMP   specify dump signal file
 ```
 
-## Reinforcement Learning Server
+## Reinforcement Learning
 
 After installed the application run the command:
 
