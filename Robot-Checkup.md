@@ -40,9 +40,9 @@ This may be caused by excessive rotation speed, so it is necessary to reduce the
 This may be caused by incorrect control of the movement parameters.
 
 Check the motor power thresholds:
-- `p0` is the power needed to allow the motor to stop due to friction.
-- `p1` is the power needed to allow the motor to start up, overcoming friction.
-- `px` is the power needed to run the motor at speed of 120 pps.
+- `p0` is the theoretical power needed to allow the motor to stop due to friction.
+- `p1` is the theoretical power needed to allow the motor to start up, overcoming friction.
+- `px` is the theoretical power needed to run the motor at speed of 120 pps.
 
 Values ​​that are too high result in the inability to stop movement or sudden jerks at the start.
 
