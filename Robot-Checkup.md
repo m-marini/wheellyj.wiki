@@ -60,11 +60,17 @@ Values ​​that are too low make the control system less responsive.
 
 Values ​​that are too high can cause excessive acceleration, resulting in wheel slip.
 
-Check the alpha ...
+`alpha` is the theoretical power coefficient.
+- A value of 0 corresponds to no application of theoretical power.
+- A value of 100 corresponds to the application of full theoretical power.
 
-Check the motor feedback parameters ...
+`mu` is the feedback coefficient.
+It controls the power acceleration to counteract the difference between the requested and actual speed.
+A value of 0 corresponds to no acceleration.
+A value of 1000 corresponds to an acceleration of 1 power unit per pps per second.
 
-
+Values ​​that are too low make power correction impossible if the speed is incorrect.
+Values ​​that are too high make power correction unstable, generating speed oscillations.
 
 ---
 _Release 0.26.1_
