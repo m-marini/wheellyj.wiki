@@ -34,32 +34,38 @@ named arguments:
 
 This may be caused by excessive rotation speed, so it is necessary to reduce the maximum rotation speed.
 
+### Inability to stop movement
+
+Motor power threshold `p0` value too high.
+
+### Sudden movements at the start
+
+Motor power threshold  `p1` value too high.
+
+### Inability to initiate movement
+
+Motor power threshold `p1` value too low.
+
+### Stopping movement prematurely.
+
+Motor power threshold `p0` value too low.
 
 ### The robot moves imprecisely, oscillating around the desired direction.
 
 This may be caused by incorrect control of the movement parameters.
 
-#### Motor power thresholds
+### Anti-slip regulation less responsive
 
-Check the motor power thresholds:
-- `p0` is the theoretical power needed to allow the motor to stop due to friction.
-- `p1` is the theoretical power needed to allow the motor to start up, overcoming friction.
-- `px` is the theoretical power needed to run the motor at speed of 120 pps.
-
-Values ​​that are too high result in the inability to stop movement or sudden jerks at the start.
-
-Values ​​that are too low, on the other hand, result in the inability to initiate movement due to friction or in stopping movement prematurely.
-
-#### Anti-slip regulation
-
-Check the `ax` anti-slip coefficient.
-It controls the acceleration of the motors.
+The `ax` anti-slip coefficient too low. It controls the acceleration of the motors.
 - A value of 1 corresponds to an acceleration of 1 power unit per second
 - A value of 1000 corresponds to an acceleration of 1000 power units per second
 
-Values ​​that are too low make the control system less responsive.
+### Wheel slip
 
-Values ​​that are too high can cause excessive acceleration, resulting in wheel slip.
+The `ax` anti-slip coefficient too high. It controls the acceleration of the motors.
+- A value of 1 corresponds to an acceleration of 1 power unit per second
+- A value of 1000 corresponds to an acceleration of 1000 power units per second
+
 
 #### Theoretical power modulation
 
