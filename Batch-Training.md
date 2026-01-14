@@ -4,7 +4,15 @@ The batch training process starts from the inference file to reconstruct, with t
 
 The application creates training data from the inference file.
 
-The training data are created in the `TEMP` path.
+The training data are
+- `canMoveStates.bin`
+- `map.bin`
+- `move.bin`
+- `rewards.bin`
+- `sensor.bin`
+- `sensorAction.bin`
+
+and are created in the `TEMP` path.
 
 ```
 usage: org.mmarini.wheelly.apps.CreateDatasets
