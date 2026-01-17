@@ -1,5 +1,11 @@
 The batch training process starts from the inference file to reconstruct, with the state signals and actions recorded during an online session, the data for batch learning.
 
+After collected data into `inference.bin` file with RobotExecutor or Wheelly applications runs
+
+```cmd
+bin\batchSession inference.bin
+```
+
 ## CreateDatasets
 
 The application creates training data from the inference file.
