@@ -4,7 +4,7 @@ After installed the application run the command:
 bin\executor.cmd
 ```
 
-## RobotExecutor java application
+## Java application
 
 ```bash
 java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.RobotExecutor
