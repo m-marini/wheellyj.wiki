@@ -1,5 +1,10 @@
-
 After installed the application run the command:
+
+```bash
+bin\executor.cmd
+```
+
+# RobotExecutor java application
 
 ```bash
 java -classpath lib/wheelly-0.12.1.jar org.mmarini.wheelly.apps.RobotExecutor
@@ -350,4 +355,4 @@ onInit:
 ```
 
 ---
-_Release 0.24.0_
+_Release 0.26.0_
