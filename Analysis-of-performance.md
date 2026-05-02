@@ -1,3 +1,6 @@
+> ***
+> ***No loger valid***
+> ***
 
 Weelly application can produce the kpis of training session by 
 setting `-k <path>` command line option.
