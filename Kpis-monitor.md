@@ -1,3 +1,7 @@
+> ***
+> ***No longer valid since release [0.25.0](https://github.com/m-marini/wheellyj/releases/tag/v0.25.0)*** 
+> ***
+
 The wheely RL server kpi panel shows kpis during the learning phase when these have been activated with the -k flag.
 
 The columns shown are:
