@@ -1,5 +1,5 @@
 > ***
-> ***No loger valid***
+> ***No longer valid since release [0.25.0](https://github.com/m-marini/wheellyj/releases/tag/v0.25.0)*** 
 > ***
 
 Weelly application can produce the kpis of training session by 
