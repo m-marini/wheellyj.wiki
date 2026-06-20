@@ -2,13 +2,13 @@ Wheelly is a wheeled mobile robot.
 
 ## Overview
 
-It consists of
+It consists of:
 
 - Chassis with two lateral wheels driven by 2 DC motors and a free wheel
 - 2 IR speed sensors for wheel odometry
 - L298N motor driver board
-- 12V rechargeable Li-ion battery
-- 5V rechargeable Li-ion battery
+- 12V Li-ion battery (rechargeable)
+- 5V Li-ion battery (rechargeable)
 - 3.3V power supply module
 - MPU6050 gyroscope module
 - SG90 micro servo
@@ -29,7 +29,7 @@ The ESP32 controller manages all sensors and actuators to:
 - Communicate via WiFi using [MQTT](https://it.wikipedia.org/wiki/MQTT) ([Mosquitto broker](https://mosquitto.org/))
 - Send status updates and receive commands
 
-The ESP32 camera module also connects via WiFi to the MQTT server.
+The ESP32-CAM module also connects via WiFi to the MQTT broker.
 
 ## Related Projects
 
