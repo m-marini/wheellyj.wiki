@@ -40,17 +40,3 @@ The ESP32 camera module also connects via WiFi to the MQTT server.
 ## Release
 
 Current version: 0.26.0
-
-
-
-The ESP32 controller controls all components to allow the robot to collect the sensor data, compute the position relative to the initial state, control / rotate LiDAR, drive the robot for a specific direction and speed by feeding back from gyroscpe and speed sensors and comunicate via WiFi to a [MQTT](https://it.wikipedia.org/wiki/MQTT) server ([mosquito](https://mosquitto.org/)) sending status and receiving commands.
-Similarly, the ESP32 camera is connected via WiFi to the MQTT server.
-
-The code of ESP32 controller is at [Wheellino project](https://github.com/m-marini/wheellino).
-
-The wiki of ESP32 controller is at [Wheellino wiki](https://github.com/m-marini/wheellino/wiki).
-
-The code of proxy camera is at [Wheellycam](https://github.com/m-marini/wheellycam).
-
----
-_Release 0.26.0_
